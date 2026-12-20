@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Smart Squares · GS1 ASIN Transition Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f1b17; --ink-2:#4a433c; --muted:#857b70; --line:#e7e0d6; --line-2:#efe9e0;
+  --bg:#f7f3ed; --card:#ffffff; --brand:#5b4636; --brand-2:#8a6a4f; --sand:#efe4d4;
+  --red:#c2412d; --red-bg:#fbe9e5; --amber:#b7791f; --amber-bg:#fbf1dc;
+  --slate:#6b7280; --slate-bg:#eef0f2; --green:#2f7d55; --green-bg:#e3f2ea;
+  --r:14px; --shadow:0 1px 2px rgba(31,27,23,.04),0 8px 24px rgba(31,27,23,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* top bar */
+.top{background:var(--brand);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:grid;grid-template-columns:repeat(2,11px);gap:3px}
+.mark i{width:11px;height:11px;border-radius:2px;background:#fff;opacity:.95}
+.mark i:nth-child(2){opacity:.6}.mark i:nth-child(3){opacity:.75}.mark i:nth-child(4){opacity:.4}
+.brand b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;letter-spacing:.2px}
+.brand span{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.75}
+.live{display:flex;align-items:center;gap:8px;font-size:12.5px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+.live .pulse{width:8px;height:8px;border-radius:50%;background:#8ee0ae;box-shadow:0 0 0 0 rgba(142,224,174,.7);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(142,224,174,.6)}70%{box-shadow:0 0 0 8px rgba(142,224,174,0)}100%{box-shadow:0 0 0 0 rgba(142,224,174,0)}}
+@media (prefers-reduced-motion:reduce){.live .pulse{animation:none}}
+/* hero */
+.hero{padding:34px 0 8px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;letter-spacing:-.2px}
+.hero p.lead{margin:0;color:var(--ink-2);font-size:15.5px;max-width:760px}
+.hero .take{margin-top:16px;display:inline-flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);font-size:14.5px;max-width:100%}
+.hero .take svg{flex:none;margin-top:2px}
+/* progress */
+.grid{display:grid;gap:16px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.sect{margin-top:28px}
+.sect h2{font-size:16px;font-weight:600;margin:0 0 4px}
+.sect .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.kpi{padding:18px 18px 16px;position:relative;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;text-align:left;font:inherit;color:inherit;width:100%}
+.kpi:hover{transform:translateY(-1px);border-color:#d8cdbf}
+.kpi:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.kpi .lab{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.kpi .num{font-family:Fraunces,Georgia,serif;font-size:38px;font-weight:500;line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+.c-now{--c:var(--red);--cb:var(--red-bg)} .c-soon{--c:var(--amber);--cb:var(--amber-bg)} .c-old{--c:var(--slate);--cb:var(--slate-bg)} .c-gs1{--c:var(--green);--cb:var(--green-bg)}
+.prog{padding:20px 22px}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prog-top b{font-size:15px;font-weight:600}
+.prog-top span{color:var(--muted);font-size:13px}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--line-2);margin:12px 0 18px}
+.bar i{display:block;height:100%;background:var(--c);transition:width .6s ease}
+.fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fam .fn{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:6px}
+.fam .fn span{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.fam .bar{height:8px;margin:0}
+/* attention */
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.ac{padding:16px 18px;border-left:4px solid var(--c)}
+.ac .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cb);color:var(--c);white-space:nowrap;letter-spacing:.1px}
+.ac h3{font-size:15px;margin:0;font-weight:600}
+.ac .fam-n{font-size:12px;color:var(--muted)}
+.ac .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;padding:10px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.ac .stats div{font-size:11.5px;color:var(--muted)}
+.ac .stats b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.ac .stats b.mono{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;padding-top:3px}
+.ac p{margin:0;color:var(--ink-2);font-size:13.5px}
+.empty{padding:22px;color:var(--muted);text-align:center}
+/* table */
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.search{position:relative}
+.search input{font:inherit;font-size:13px;padding:8px 12px 8px 32px;border:1px solid var(--line);border-radius:10px;background:var(--card);width:240px;max-width:100%}
+.search input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%)}
+.filters2{display:flex;gap:8px;flex-wrap:wrap}
+select.st{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1100px}
+td:nth-child(2){white-space:nowrap}
+thead th{position:sticky;top:0;background:#fbf8f4;text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th.num{text-align:right}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top;font-size:13.5px}
+tbody tr:hover td{background:#fcfaf7}
+tbody tr.grp td{background:var(--sand);font-weight:600;font-size:12.5px;letter-spacing:.3px;color:var(--brand);padding:9px 14px;border-bottom:1px solid var(--line)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+td.num.zero{color:var(--muted);font-weight:400}
+.cname{font-weight:500;white-space:nowrap}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:#cbbba6}
+.asin{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.asin a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #bfb3a4}
+.asin a:hover{color:var(--brand)}
+.sku{display:block;color:var(--muted);font-size:11px;margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;max-width:230px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+.tag.gs1{background:var(--green-bg);color:var(--green)}
+.tag.closed{background:var(--slate-bg);color:var(--slate)}
+td.note{color:var(--ink-2);min-width:280px;max-width:380px}
+.na{color:#c2b8ab}
+.foot{margin:34px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.foot .card{padding:18px 20px}
+.foot h3{margin:0 0 8px;font-size:14px}
+.foot ol,.foot ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:13px;display:grid;gap:5px}
+.legend li{list-style:none;margin-left:-18px;display:flex;gap:8px;align-items:flex-start}
+.legend .pill{min-width:118px;justify-content:center}
+.copy{color:var(--muted);font-size:12px;text-align:center;padding:0 0 30px}
+.err{background:var(--red-bg);color:var(--red);padding:10px 14px;border-radius:10px;margin-top:12px;display:none}
+@media (max-width:980px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.fams{grid-template-columns:1fr}.foot{grid-template-columns:1fr}}
+@media (max-width:520px){.wrap{padding:0 16px}.kpi .num{font-size:30px}.search input{width:100%}}
+@media print{.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tools{display:none}.kpi:hover{transform:none}thead th{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div><b>Smart Squares</b><span>The Simple Flooring Solution</span></div>
+    </div>
+    <div class="live"><span class="pulse"></span><span id="updated">Loading…</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>GS1 ASIN Transition Tracker</h1>
+    <p class="lead">Live status of the move from the old ASINs to the new GS1 barcode ASINs for every sample and 10-tile box across In A Snap, Easy Street and Walk in the Park.</p>
+    <div class="take" id="take" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#5b4636" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="#5b4636" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="takeText"></span>
+    </div>
+    <div class="err" id="err">Couldn't load the latest numbers. Showing the last saved copy.</div>
+  </section>
+
+  <section class="sect" aria-label="Summary">
+    <div class="grid k4">
+      <button class="card kpi c-now" data-jump="Swap now"><div class="lab"><span class="dot"></span>Swap now</div><div class="num" id="k-now">–</div><div class="hint">Old ASIN has no sellable FBA stock</div></button>
+      <button class="card kpi c-soon" data-jump="Swap soon"><div class="lab"><span class="dot"></span>Swap soon</div><div class="num" id="k-soon">–</div><div class="hint">5 or fewer old units left</div></button>
+      <button class="card kpi c-old" data-jump="Selling old stock"><div class="lab"><span class="dot"></span>Selling old stock</div><div class="num" id="k-old">–</div><div class="hint">Old ASIN stays live for now</div></button>
+      <button class="card kpi c-gs1" data-jump="On GS1"><div class="lab"><span class="dot"></span>On GS1 ASIN</div><div class="num" id="k-gs1">–</div><div class="hint">Switch complete</div></button>
+    </div>
+  </section>
+
+  <section class="sect">
+    <div class="card prog">
+      <div class="prog-top"><b>Transition progress</b><span id="progText"></span></div>
+      <div class="bar" id="bar" role="img" aria-label="Share of sizes in each status"></div>
+      <div class="fams" id="fams"></div>
+    </div>
+  </section>
+
+  <section class="sect" id="attention">
+    <h2>Needs attention</h2>
+    <p class="sub">Sizes that need to be switched now or very soon, with old units left and the GS1 ASIN that takes over.</p>
+    <div class="att" id="att"></div>
+  </section>
+
+  <section class="sect" id="all">
+    <h2>All samples and 10-tile boxes</h2>
+    <p class="sub">FBA units are New condition only. The 1-tile sizes have a single ASIN and aren't part of this switch.</p>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Product line">
+        <button data-fam="" aria-pressed="true">All lines</button>
+        <button data-fam="In A Snap" aria-pressed="false">In A Snap</button>
+        <button data-fam="Easy Street" aria-pressed="false">Easy Street</button>
+        <button data-fam="Walk in the Park" aria-pressed="false">Walk in the Park</button>
+      </div>
+      <div class="filters2">
+        <select class="st" id="stFilter" aria-label="Status">
+          <option value="">All statuses</option><option>Swap now</option><option>Swap soon</option><option>Selling old stock</option><option>On GS1</option>
+        </select>
+        <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#857b70" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#857b70" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search color, ASIN or SKU" aria-label="Search"></label>
+      </div>
+    </div>
+    <div class="card tw">
+      <table>
+        <thead><tr>
+          <th>Color</th><th>Size</th><th>Status</th><th>Live in parent</th>
+          <th>Old ASIN</th><th class="num">Old FBA units</th>
+          <th>GS1 ASIN</th><th class="num">GS1 FBA units</th><th class="num">GS1 inbound</th><th>GS1 listing</th><th>Comments</th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="foot">
+    <div class="card">
+      <h3>How the switch works</h3>
+      <ol>
+        <li>Each sample and 10-tile box has an old ASIN (no GS1 barcode) and a new GS1 ASIN. GS1 SKUs carry "B" or "V2".</li>
+        <li>While the old ASIN still has FBA stock, it stays in the parent listing and the GS1 ASIN stays closed.</li>
+        <li>When the old ASIN's FBA stock reaches 0, it's taken out of the parent and closed, and the GS1 ASIN goes live in its place.</li>
+        <li>Only one ASIN per color and size is live at a time, so there are never duplicates on the account.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Status guide</h3>
+      <ul class="legend">
+        <li><span class="pill c-now"><span class="dot"></span>Swap now</span><span>Old stock is gone. Switch to GS1 today.</span></li>
+        <li><span class="pill c-soon"><span class="dot"></span>Swap soon</span><span>1 to 5 old units left.</span></li>
+        <li><span class="pill c-old"><span class="dot"></span>Selling old stock</span><span>Old ASIN still selling.</span></li>
+        <li><span class="pill c-gs1"><span class="dot"></span>On GS1</span><span>Switch done.</span></li>
+      </ul>
+    </div>
+  </section>
+  <p class="copy">Smart Squares · Amazon US · Numbers refresh after each daily inventory check</p>
+</main>
+
+<script id="seed" type="application/json">{
+ "checkedAt": "2026-12-20T20:55:00Z",
+ "items": [
+  {
+   "order": 1,
+   "family": "Walk in the Park",
+   "color": "445 Granite",
+   "size": "Sample",
+   "item": "Walk in the Park \u00b7 445 Granite \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B087B8B413",
+   "oldFbaSku": "Carpet-WalkInThePark-Granite-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GT6PPQP8",
+   "newFbaSku": "Carpet-walkin-granite-8\"Sample-FBA-V2",
+   "newAvailable": 56,
+   "newOnHand": 56,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "witp-granite-sample"
+  },
+  {
+   "order": 2,
+   "family": "Walk in the Park",
+   "color": "444 Granite",
+   "size": "10 Tiles",
+   "item": "Walk in the Park \u00b7 444 Granite \u00b7 10 Tiles",
+   "inParent": "Old ASIN",
+   "oldAsin": "B087BK6634",
+   "oldFbaSku": "Carpet-WalkInThePark-Granite-Box-FBA-UPC",
+   "oldAvailable": 3,
+   "oldOnHand": 3,
+   "newAsin": "B0GMM74P58",
+   "newFbaSku": "Carpet-WalkinthePark-Granite-Box-FBA-V2",
+   "newAvailable": 2,
+   "newOnHand": 2,
+   "newInbound": 6,
+   "newListing": "Closed",
+   "action": "Swap soon",
+   "priority": 2,
+   "note": "Only 3 units left on the old ASIN. Swap to the GS1 ASIN when it hits 0.",
+   "id": "witp-granite-10"
+  },
+  {
+   "order": 3,
+   "family": "Walk in the Park",
+   "color": "377 Lace Agate",
+   "size": "Sample",
+   "item": "Walk in the Park \u00b7 377 Lace Agate \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B087B4Z54K",
+   "oldFbaSku": "WalkInThePark-LaceAgate-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GT7KH1GP",
+   "newFbaSku": "Carpet-walkin-laceagate-8\"Sample-FBA-V2",
+   "newAvailable": 62,
+   "newOnHand": 62,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "witp-lace-agate-sample"
+  },
+  {
+   "order": 4,
+   "family": "Walk in the Park",
+   "color": "377 Lace Agate",
+   "size": "10 Tiles",
+   "item": "Walk in the Park \u00b7 377 Lace Agate \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B087BGHWJH",
+   "oldFbaSku": "Carpet-WalkInThePark-LaceAgate-Box-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GMN6F6PP",
+   "newFbaSku": "Carpet-WalkinPark-LaceAgate-Box-FBA-V2",
+   "newAvailable": 38,
+   "newOnHand": 38,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "witp-lace-agate-10"
+  },
+  {
+   "order": 5,
+   "family": "Walk in the Park",
+   "color": "760 Gemstone",
+   "size": "Sample",
+   "item": "Walk in the Park \u00b7 760 Gemstone \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B087B9KQWD",
+   "oldFbaSku": "WalkInThePark-Gemstone-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GT79KPX5",
+   "newFbaSku": "Carpet-walkin-gemstone-8\"Sample-FBA-V2",
+   "newAvailable": 141,
+   "newOnHand": 141,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "witp-gemstone-sample"
+  },
+  {
+   "order": 6,
+   "family": "Walk in the Park",
+   "color": "760 Gemstone",
+   "size": "10 Tiles",
+   "item": "Walk in the Park \u00b7 760 Gemstone \u00b7 10 Tiles",
+   "inParent": "Old ASIN",
+   "oldAsin": "B087BJFZ21",
+   "oldFbaSku": "Carpet-WalkInThePark-Gemstone-Box-FBA",
+   "oldAvailable": 25,
+   "oldOnHand": 25,
+   "newAsin": "B0GMM8ZSTM",
+   "newFbaSku": "Carpet-WalkinthePark-Gemstone-Box-FBA-V2",
+   "newAvailable": 20,
+   "newOnHand": 20,
+   "newInbound": 0,
+   "newListing": "Closed",
+   "action": "Selling old stock",
+   "priority": 3,
+   "note": "Old ASIN still has FBA stock, so it stays in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out.",
+   "id": "witp-gemstone-10"
+  },
+  {
+   "order": 7,
+   "family": "Walk in the Park",
+   "color": "314 Copper Mine",
+   "size": "Sample",
+   "item": "Walk in the Park \u00b7 314 Copper Mine \u00b7 Sample",
+   "inParent": "Old ASIN",
+   "oldAsin": "B087BM8KKD",
+   "oldFbaSku": "WalkInThePark-CopperMine-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GT7CMVDW",
+   "newFbaSku": "Carpet-walkin-coppermine-8\"Sample-FBA-V2",
+   "newAvailable": 46,
+   "newOnHand": 46,
+   "newInbound": 0,
+   "newListing": "Closed",
+   "action": "Swap now",
+   "priority": 1,
+   "note": "Old ASIN has 0 sellable FBA units (1 unit shows at FBA but is not available). Reopen GS1 ASIN B0GT7CMVDW, add it to the parent, then take the old ASIN out and close it.",
+   "id": "witp-copper-mine-sample"
+  },
+  {
+   "order": 8,
+   "family": "Walk in the Park",
+   "color": "314 Copper Mine",
+   "size": "10 Tiles",
+   "item": "Walk in the Park \u00b7 314 Copper Mine \u00b7 10 Tiles",
+   "inParent": "Old ASIN",
+   "oldAsin": "B087BF8F1B",
+   "oldFbaSku": "Carpet-WalkInThePark-CopperMine-Box-FBA",
+   "oldAvailable": 6,
+   "oldOnHand": 6,
+   "newAsin": "B0GMM6PQD4",
+   "newFbaSku": "Carpet-WalkinPark-CopperMine-Box-FBA-V2",
+   "newAvailable": 21,
+   "newOnHand": 21,
+   "newInbound": 0,
+   "newListing": "Closed",
+   "action": "Selling old stock",
+   "priority": 3,
+   "note": "Old ASIN still has FBA stock, so it stays in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out.",
+   "id": "witp-copper-mine-10"
+  },
+  {
+   "order": 9,
+   "family": "Easy Street",
+   "color": "815 Iron Frost",
+   "size": "Sample",
+   "item": "Easy Street \u00b7 815 Iron Frost \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B08CHM4LHG",
+   "oldFbaSku": "EasyStreet-IronFrost-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GS3B4GN1",
+   "newFbaSku": "Carpet-easystreet-ironfr-8\"Sample-FBA-V2",
+   "newAvailable": 13,
+   "newOnHand": 15,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "es-iron-frost-sample"
+  },
+  {
+   "order": 10,
+   "family": "Easy Street",
+   "color": "815 Iron Frost",
+   "size": "10 Tiles",
+   "item": "Easy Street \u00b7 815 Iron Frost \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B08CHNLVLM",
+   "oldFbaSku": "Carpet-EasyStreet-IronFrost-Box-FBA-UPC",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GMMJ2KMY",
+   "newFbaSku": "Carpet-EasyStreet-IronFrost-Box-FBA-V2",
+   "newAvailable": 37,
+   "newOnHand": 38,
+   "newInbound": 11,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "es-iron-frost-10"
+  },
+  {
+   "order": 11,
+   "family": "Easy Street",
+   "color": "486 Porcelain",
+   "size": "Sample",
+   "item": "Easy Street \u00b7 486 Porcelain \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B0BZTJBNL1",
+   "oldFbaSku": "EasyStreet-Porcelain-Sample",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GS3C62TY",
+   "newFbaSku": "Carpet-easystreet-porcel-8\"Sample-FBA-V2",
+   "newAvailable": 103,
+   "newOnHand": 117,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "es-porcelain-sample"
+  },
+  {
+   "order": 12,
+   "family": "Easy Street",
+   "color": "486 Porcelain",
+   "size": "10 Tiles",
+   "item": "Easy Street \u00b7 486 Porcelain \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0C2ZJPV4R",
+   "newFbaSku": "Carpet-EasyStreet-Porcelain-Box-FBA-V2",
+   "newAvailable": 6,
+   "newOnHand": 6,
+   "newInbound": 9,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "es-porcelain-10"
+  },
+  {
+   "order": 13,
+   "family": "Easy Street",
+   "color": "858 Acorn",
+   "size": "Sample",
+   "item": "Easy Street \u00b7 858 Acorn \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B086JVWBQZ",
+   "oldFbaSku": "Carpet-EasyStreaet-Acorn-Sample-FBA-",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GS2ZT432",
+   "newFbaSku": "Carpet-easystreet-acorn-8\"Sample-FBA-V2",
+   "newAvailable": 33,
+   "newOnHand": 56,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "es-acorn-sample"
+  },
+  {
+   "order": 14,
+   "family": "Easy Street",
+   "color": "858 Acorn",
+   "size": "10 Tiles",
+   "item": "Easy Street \u00b7 858 Acorn \u00b7 10 Tiles",
+   "inParent": "Old ASIN",
+   "oldAsin": "B086JW4BLD",
+   "oldFbaSku": "Carpet-EasyStreet-Acorn-Box-FBA",
+   "oldAvailable": 9,
+   "oldOnHand": 9,
+   "newAsin": "B0GMLKWDGH",
+   "newFbaSku": "Carpet-EasyStreet-Acorn-Box-FBA-V2",
+   "newAvailable": 92,
+   "newOnHand": 92,
+   "newInbound": 12,
+   "newListing": "Closed",
+   "action": "Selling old stock",
+   "priority": 3,
+   "note": "Old ASIN still has FBA stock, so it stays in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out.",
+   "id": "es-acorn-10"
+  },
+  {
+   "order": 15,
+   "family": "Easy Street",
+   "color": "909 Lava",
+   "size": "Sample",
+   "item": "Easy Street \u00b7 909 Lava \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0GS3G9Q3Q",
+   "newFbaSku": "Carpet-easystreet-lava-8\"Sample-FBA-V2",
+   "newAvailable": 49,
+   "newOnHand": 49,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "es-lava-sample"
+  },
+  {
+   "order": 16,
+   "family": "Easy Street",
+   "color": "909 Lava",
+   "size": "10 Tiles",
+   "item": "Easy Street \u00b7 909 Lava \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B086JVH62V",
+   "oldFbaSku": "Carpet-EasyStreet-Lava-Box-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GMMKN8G8",
+   "newFbaSku": "Carpet-EasyStreet-Lava-Box-FBA-V2",
+   "newAvailable": 22,
+   "newOnHand": 22,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "es-lava-10"
+  },
+  {
+   "order": 17,
+   "family": "Easy Street",
+   "color": "1970 Millstone",
+   "size": "Sample",
+   "item": "Easy Street \u00b7 1970 Millstone \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0GS35HHNS",
+   "newFbaSku": "Carpet-easystree-millsto-8\"Sample-FBA-V2",
+   "newAvailable": 11,
+   "newOnHand": 19,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "es-millstone-sample"
+  },
+  {
+   "order": 18,
+   "family": "Easy Street",
+   "color": "1970 Millstone",
+   "size": "10 Tiles",
+   "item": "Easy Street \u00b7 1970 Millstone \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0C2ZL5PXL",
+   "newFbaSku": "Carpet-EasyStreet-Millstone-Box-FBA-V2",
+   "newAvailable": 12,
+   "newOnHand": 16,
+   "newInbound": 24,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "es-millstone-10"
+  },
+  {
+   "order": 19,
+   "family": "Easy Street",
+   "color": "720 Oxford",
+   "size": "Sample",
+   "item": "Easy Street \u00b7 720 Oxford \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0GS373T2B",
+   "newFbaSku": "Carpet-easystreet-oxford-8\"Sample-FBA-V2",
+   "newAvailable": 50,
+   "newOnHand": 89,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "es-oxford-sample"
+  },
+  {
+   "order": 20,
+   "family": "Easy Street",
+   "color": "720 Oxford",
+   "size": "10 Tiles",
+   "item": "Easy Street \u00b7 720 Oxford \u00b7 10 Tiles",
+   "inParent": "Old ASIN",
+   "oldAsin": "B086JG9M44",
+   "oldFbaSku": "Carpet-EasyStreet-Oxford-Box-FBA-UPC",
+   "oldAvailable": 1,
+   "oldOnHand": 1,
+   "newAsin": "B0GMMM32K9",
+   "newFbaSku": "Carpet-EasyStreet-Oxford-Box-FBA-V2",
+   "newAvailable": 14,
+   "newOnHand": 14,
+   "newInbound": 18,
+   "newListing": "Closed",
+   "action": "Swap soon",
+   "priority": 2,
+   "note": "Only 1 unit left on the old ASIN. Get the GS1 ASIN ready to go into the parent.",
+   "id": "es-oxford-10"
+  },
+  {
+   "order": 21,
+   "family": "Easy Street",
+   "color": "4032 Casa Marina",
+   "size": "Sample",
+   "item": "Easy Street \u00b7 4032 Casa Marina \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0GS3185GX",
+   "newFbaSku": "Carpet-easystreet-casama-8\"Sample-FBA-V2",
+   "newAvailable": 124,
+   "newOnHand": 176,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "es-casa-marina-sample"
+  },
+  {
+   "order": 22,
+   "family": "Easy Street",
+   "color": "4032 Casa Marina",
+   "size": "10 Tiles",
+   "item": "Easy Street \u00b7 4032 Casa Marina \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0C2ZG24PP",
+   "newFbaSku": "Carpet-EasyStreet-Casamarina-Box-FBA-V2",
+   "newAvailable": 22,
+   "newOnHand": 23,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "es-casa-marina-10"
+  },
+  {
+   "order": 23,
+   "family": "In A Snap",
+   "color": "388 Stonehenge",
+   "size": "Sample",
+   "item": "In A Snap \u00b7 388 Stonehenge \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B086Y8LYWC",
+   "oldFbaSku": "Carpet-InASnap-Stonehenge-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GRPHX23H",
+   "newFbaSku": "Carpet-inasnap-stoneheng-8\"Sample-FBA-V2",
+   "newAvailable": 365,
+   "newOnHand": 365,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "ias-stonehenge-sample"
+  },
+  {
+   "order": 24,
+   "family": "In A Snap",
+   "color": "388 Stonehenge",
+   "size": "10 Tiles",
+   "item": "In A Snap \u00b7 388 Stonehenge \u00b7 10 Tiles",
+   "inParent": "Old ASIN",
+   "oldAsin": "B085HZF5KM",
+   "oldFbaSku": "Carpet-InASnap-Stonehenge-1Box-FBA",
+   "oldAvailable": 3,
+   "oldOnHand": 3,
+   "newAsin": "B0GMSVSWJV",
+   "newFbaSku": "Carpet-InaSnap-Stonehenge-Box-FBA-V2",
+   "newAvailable": 120,
+   "newOnHand": 120,
+   "newInbound": 48,
+   "newListing": "Closed",
+   "action": "Swap soon",
+   "priority": 2,
+   "note": "Only 3 units left on the old ASIN. Swap to the GS1 ASIN when it hits 0.",
+   "id": "ias-stonehenge-10"
+  },
+  {
+   "order": 25,
+   "family": "In A Snap",
+   "color": "783 Ironside",
+   "size": "Sample",
+   "item": "In A Snap \u00b7 783 Ironside \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B086YN3FQ6",
+   "oldFbaSku": "Carpet-InASnap-Ironside-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GRPHS2BC",
+   "newFbaSku": "Carpet-inasnap-ironside-8\"Sample-FBA-V2",
+   "newAvailable": 290,
+   "newOnHand": 290,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "ias-ironside-sample"
+  },
+  {
+   "order": 26,
+   "family": "In A Snap",
+   "color": "783 Ironside",
+   "size": "10 Tiles",
+   "item": "In A Snap \u00b7 783 Ironside \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B086YM482N",
+   "oldFbaSku": "Carpet-InASnap-Ironside-1Box-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GMSB2BJH",
+   "newFbaSku": "Carpet-InaSnap-Ironside-Box-FBA-V2",
+   "newAvailable": 46,
+   "newOnHand": 78,
+   "newInbound": 70,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "ias-ironside-10"
+  },
+  {
+   "order": 27,
+   "family": "In A Snap",
+   "color": "537 Crystal",
+   "size": "Sample",
+   "item": "In A Snap \u00b7 537 Crystal \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B086Y9MJB8",
+   "oldFbaSku": "Carpet-InASnap-Crystal-Sample-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GRPWSWSL",
+   "newFbaSku": "Carpet-inasnap-crystal-8\"Sample-FBA-V2",
+   "newAvailable": 292,
+   "newOnHand": 292,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "ias-crystal-sample"
+  },
+  {
+   "order": 28,
+   "family": "In A Snap",
+   "color": "537 Crystal",
+   "size": "10 Tiles",
+   "item": "In A Snap \u00b7 537 Crystal \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B085HZ8WT2",
+   "oldFbaSku": "Carpet-InASnap-Crystal-1Box-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GMRZK45N",
+   "newFbaSku": "Carpet-InaSnap-Crystal-Box-FBA-V2",
+   "newAvailable": 49,
+   "newOnHand": 50,
+   "newInbound": 28,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "ias-crystal-10"
+  },
+  {
+   "order": 29,
+   "family": "In A Snap",
+   "color": "383 Rustic Charm",
+   "size": "Sample",
+   "item": "In A Snap \u00b7 383 Rustic Charm \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B086YFXR3F",
+   "newFbaSku": "Carpet-inasnap-rusticcha-8\"Sample-FBA-V2",
+   "newAvailable": 193,
+   "newOnHand": 193,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "ias-rustic-charm-sample"
+  },
+  {
+   "order": 30,
+   "family": "In A Snap",
+   "color": "383 Rustic Charm",
+   "size": "10 Tiles",
+   "item": "In A Snap \u00b7 383 Rustic Charm \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": "B085HZF62Q",
+   "oldFbaSku": "Carpet-InASnap-RusticCharm-1Box-FBA",
+   "oldAvailable": 0,
+   "oldOnHand": 0,
+   "newAsin": "B0GMSVYBYV",
+   "newFbaSku": "Carpet-InaSnap-RusticCharm-Box-FBA-V2",
+   "newAvailable": 115,
+   "newOnHand": 159,
+   "newInbound": 111,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "ias-rustic-charm-10"
+  },
+  {
+   "order": 31,
+   "family": "In A Snap",
+   "color": "956 Bayside",
+   "size": "Sample",
+   "item": "In A Snap \u00b7 956 Bayside \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0GRPMK9DY",
+   "newFbaSku": "Carpet-inasnap-bayside-8\"Sample-FBA-V2",
+   "newAvailable": 280,
+   "newOnHand": 280,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "ias-bayside-sample"
+  },
+  {
+   "order": 32,
+   "family": "In A Snap",
+   "color": "956 Bayside",
+   "size": "10 Tiles",
+   "item": "In A Snap \u00b7 956 Bayside \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0C2ZMKSTR",
+   "newFbaSku": "Carpet-InaSnap-Bayside-Box-FBA-V2",
+   "newAvailable": 74,
+   "newOnHand": 74,
+   "newInbound": 60,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "ias-bayside-10"
+  },
+  {
+   "order": 33,
+   "family": "In A Snap",
+   "color": "708 Claystone",
+   "size": "Sample",
+   "item": "In A Snap \u00b7 708 Claystone \u00b7 Sample",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0GRPDPRHF",
+   "newFbaSku": "Carpet-inasnap-claystone-8\"Sample-FBA-V2",
+   "newAvailable": 40,
+   "newOnHand": 46,
+   "newInbound": 0,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "ias-claystone-sample"
+  },
+  {
+   "order": 34,
+   "family": "In A Snap",
+   "color": "708 Claystone",
+   "size": "10 Tiles",
+   "item": "In A Snap \u00b7 708 Claystone \u00b7 10 Tiles",
+   "inParent": "GS1 ASIN",
+   "oldAsin": null,
+   "oldFbaSku": null,
+   "oldAvailable": null,
+   "oldOnHand": null,
+   "newAsin": "B0C2ZPLPB5",
+   "newFbaSku": "Carpet-InaSnap-Claystone-Box-FBA-V2",
+   "newAvailable": 32,
+   "newOnHand": 34,
+   "newInbound": 24,
+   "newListing": "Active",
+   "action": "On GS1",
+   "priority": 4,
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
+   "id": "ias-claystone-10"
+  }
+ ]
+}</script>
+<script>
+(function(){
+  const ORDER=['Swap now','Swap soon','Selling old stock','On GS1'];
+  const CLS={'Swap now':'c-now','Swap soon':'c-soon','Selling old stock':'c-old','On GS1':'c-gs1'};
+  const FAMS=['In A Snap','Easy Street','Walk in the Park'];
+  const SW={Granite:'#8d8a84',Lace:'#d9cfc0',Gemstone:'#7c7469',Copper:'#9a6a4a',Iron:'#a7a49e',Porcelain:'#e6ded2',Acorn:'#8a6a4b',Lava:'#5d5650',Millstone:'#b5aa9a',Oxford:'#6f6a64',Casa:'#c9b89f',Stonehenge:'#9c958b',Ironside:'#6c6862',Crystal:'#ddd6cb',Rustic:'#a38867',Bayside:'#8e979b',Claystone:'#a58c74'};
+  const state={fam:'',st:'',q:''};
+  let DATA=null;
+  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+  const fmt=v=>(v===null||v===undefined)?'—':Number(v).toLocaleString('en-US');
+  const asinLink=a=>{const s=el('span','asin');if(!a){s.append(el('span','na','—'));return s;}const l=el('a',null,a);l.href='https://www.amazon.com/dp/'+encodeURIComponent(a);l.target='_blank';l.rel='noopener';s.append(l);return s;};
+  const pill=a=>{const p=el('span','pill '+(CLS[a]||''));p.append(el('span','dot'),document.createTextNode(a));return p;};
+  const sw=c=>{const k=Object.keys(SW).find(k=>c.includes(k));const s=el('span','swatch');if(k)s.style.background=SW[k];return s;};
+
+  function render(){
+    const items=DATA.items;
+    const cnt=Object.fromEntries(ORDER.map(a=>[a,items.filter(r=>r.action===a).length]));
+    document.getElementById('k-now').textContent=cnt['Swap now'];
+    document.getElementById('k-soon').textContent=cnt['Swap soon'];
+    document.getElementById('k-old').textContent=cnt['Selling old stock'];
+    document.getElementById('k-gs1').textContent=cnt['On GS1'];
+    const d=new Date(DATA.checkedAt);
+    document.getElementById('updated').textContent=isNaN(d)?'Live':'Updated '+d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+    // takeaway
+    const parts=[];
+    if(cnt['Swap now'])parts.push(`${cnt['Swap now']} ${cnt['Swap now']===1?'size needs':'sizes need'} to switch to GS1 now`);
+    if(cnt['Swap soon'])parts.push(`${cnt['Swap soon']} ${cnt['Swap soon']===1?'is':'are'} close to running out of old stock`);
+    let t=parts.length?parts.join(' and ')+'.':'Nothing needs switching right now.';
+    t=t[0].toUpperCase()+t.slice(1)+` ${cnt['On GS1']} of ${items.length} sizes are already on their GS1 ASIN.`;
+    document.getElementById('takeText').textContent=t;document.getElementById('take').hidden=false;
+    // progress
+    const pct=Math.round(cnt['On GS1']/items.length*100);
+    document.getElementById('progText').textContent=`${cnt['On GS1']} of ${items.length} complete · ${pct}%`;
+    const bar=document.getElementById('bar');bar.replaceChildren();
+    ['On GS1','Selling old stock','Swap soon','Swap now'].forEach(a=>{if(!cnt[a])return;const i=el('i',CLS[a]);i.style.width=(cnt[a]/items.length*100)+'%';i.title=`${a}: ${cnt[a]}`;bar.append(i);});
+    const fams=document.getElementById('fams');fams.replaceChildren();
+    FAMS.forEach(f=>{const rs=items.filter(r=>r.family===f);const done=rs.filter(r=>r.action==='On GS1').length;
+      const w=el('div','fam');const fn=el('div','fn');fn.append(document.createTextNode(f),el('span',null,`${done} / ${rs.length}`));
+      const b=el('div','bar');['On GS1','Selling old stock','Swap soon','Swap now'].forEach(a=>{const n=rs.filter(r=>r.action===a).length;if(!n)return;const i=el('i',CLS[a]);i.style.width=(n/rs.length*100)+'%';b.append(i);});
+      w.append(fn,b);fams.append(w);});
+    // attention
+    const att=document.getElementById('att');att.replaceChildren();
+    const list=items.filter(r=>r.priority<=2).sort((a,b)=>a.priority-b.priority||(a.oldAvailable??0)-(b.oldAvailable??0));
+    if(!list.length)att.append(Object.assign(el('div','card empty','Nothing needs attention right now.')));
+    list.forEach(r=>{const c=el('div','card ac '+CLS[r.action]);const r1=el('div','row1');
+      const h=el('div');h.append(el('h3',null,`${r.color} · ${r.size}`),el('div','fam-n',r.family));r1.append(h,pill(r.action));
+      const st=el('div','stats');
+      const s1=el('div',null,'Old units left');s1.prepend();const b1=el('b',null,fmt(r.oldAvailable));s1.append(b1);
+      const s2=el('div',null,'GS1 ASIN');const b2=el('b','mono');b2.append(asinLink(r.newAsin));s2.append(b2);
+      const s3=el('div',null,'GS1 units ready');s3.append(el('b',null,fmt(r.newAvailable)));
+      st.append(s1,s2,s3);c.append(r1,st,el('p',null,r.note||''));att.append(c);});
+    renderTable();
+  }
+  function renderTable(){
+    const tb=document.getElementById('tb');tb.replaceChildren();
+    const q=state.q.trim().toLowerCase();
+    let rows=DATA.items.filter(r=>(!state.fam||r.family===state.fam)&&(!state.st||r.action===state.st)&&(!q||[r.color,r.size,r.oldAsin,r.newAsin,r.oldFbaSku,r.newFbaSku,r.family].join(' ').toLowerCase().includes(q)));
+    rows.sort((a,b)=>FAMS.indexOf(a.family)-FAMS.indexOf(b.family)||a.order-b.order);
+    if(!rows.length){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=11;td.className='empty';td.textContent='No sizes match these filters.';return;}
+    let fam=null;
+    rows.forEach(r=>{
+      if(r.family!==fam){fam=r.family;const g=tb.insertRow();g.className='grp';const td=g.insertCell();td.colSpan=11;td.textContent=fam;}
+      const tr=tb.insertRow();const c=(x,cls)=>{const td=tr.insertCell();if(cls)td.className=cls;if(x instanceof Node)td.append(x);else td.textContent=x;return td;};
+      const cn=el('span','cname');cn.append(sw(r.color),document.createTextNode(r.color));c(cn);
+      c(r.size);c(pill(r.action));
+      c(Object.assign(el('span','tag'+(r.inParent==='GS1 ASIN'?' gs1':''),r.inParent==='GS1 ASIN'?'GS1 ASIN':'Old ASIN')));
+      const oa=c(asinLink(r.oldAsin));if(r.oldFbaSku)oa.title='FBA SKU: '+r.oldFbaSku;
+      c(r.oldAsin?fmt(r.oldAvailable):'—','num'+((!r.oldAsin||!r.oldAvailable)?' zero':''));
+      const na=c(asinLink(r.newAsin));if(r.newFbaSku)na.title='FBA SKU: '+r.newFbaSku;
+      c(fmt(r.newAvailable),'num'+(!r.newAvailable?' zero':''));
+      c(fmt(r.newInbound),'num'+(!r.newInbound?' zero':''));
+      c(Object.assign(el('span','tag'+(r.newListing==='Closed'?' closed':' gs1'),r.newListing||'—')));
+      c(r.note||'','note');
+    });
+  }
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{state.fam=b.dataset.fam;document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));renderTable();}));
+  document.getElementById('stFilter').addEventListener('change',e=>{state.st=e.target.value;renderTable();});
+  document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;renderTable();});
+  document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{state.st=b.dataset.jump;document.getElementById('stFilter').value=state.st;renderTable();document.getElementById('all').scrollIntoView({behavior:'smooth'});}));
+  try{DATA=JSON.parse(document.getElementById('seed').textContent);}catch(e){}
+  if(DATA)render();
+  fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{DATA=d;render();}).catch(()=>{if(location.protocol!=='file:')document.getElementById('err').style.display='block';});
+})();
+</script>
+</body>
+</html>
