@@ -999,7 +999,7 @@ td.note{color:var(--ink-2);min-width:280px;max-width:380px}
     // takeaway
     const parts=[];
     if(cnt['Swap now'])parts.push(`${cnt['Swap now']} ${cnt['Swap now']===1?'size needs':'sizes need'} to switch to GS1 now`);
-    if(cnt['Swap soon'])parts.push(`${cnt['Swap soon']} ${cnt['Swap soon']===1?'is':'are'} close to running out of old stock`);
+    if(cnt['Swap soon'])parts.push(`${cnt['Swap soon']} ${parts.length?'':(cnt['Swap soon']===1?'size ':'sizes ')}${cnt['Swap soon']===1?'is':'are'} close to running out of old stock`);
     let t=parts.length?parts.join(' and ')+'.':'Nothing needs switching right now.';
     t=t[0].toUpperCase()+t.slice(1)+` ${cnt['On GS1']} of ${items.length} sizes are already on their GS1 ASIN.`;
     document.getElementById('takeText').textContent=t;document.getElementById('take').hidden=false;
