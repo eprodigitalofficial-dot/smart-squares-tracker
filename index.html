@@ -150,6 +150,27 @@ td.note{color:var(--ink-2);min-width:280px;max-width:400px;font-size:13px}
 @media (max-width:1000px){.hero .wrap{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:1fr}}
 @media (max-width:560px){.wrap{padding:0 16px}.hdr .sep,.hdr .ttl{display:none}.hdr img{height:36px}.ring-card{flex-direction:column;align-items:stretch}.ring{margin:0 auto}.kpi .n{font-size:36px}.srch input{width:100%}.live{font-size:11.5px;padding:6px 10px}}
 @media print{.hdr{position:static}.tools{display:none}.hero,.ring-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.nav{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px}
+.nav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink-2);padding:8px 14px;border-radius:7px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav a .d{width:8px;height:8px;border-radius:2px;background:var(--gray)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a.on .d{background:var(--green)}
+.nav a:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.page[hidden]{display:none}
+.c-ready{--c:var(--green);--cd:var(--green-d);--cb:var(--green-bg)}
+.c-wca{--c:var(--orange);--cd:var(--orange-d);--cb:var(--orange-bg)}
+.c-wus{--c:#4a90c2;--cd:#2c6a96;--cb:#e4f0f8}
+.c-wboth{--c:var(--gray);--cd:var(--gray-d);--cb:var(--gray-bg)}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mk .m{background:#262522;border:1px solid #33322e;border-radius:10px;padding:14px}
+.mk .m small{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#a9a7a0;font-weight:600}
+.mk .m b{font-size:28px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.mk .m span{font-size:12px;color:#a9a7a0;margin-left:6px}
+.flag{font-size:11px;font-weight:700;letter-spacing:.6px;padding:2px 6px;border-radius:4px;background:var(--ink);color:#fff;margin-right:6px}
+td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+@media (max-width:900px){.hdr .ttl,.hdr .sep{display:none}}
+@media (max-width:720px){.hdr .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.nav{order:3;width:100%}.nav a{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -158,12 +179,14 @@ td.note{color:var(--ink-2);min-width:280px;max-width:400px;font-size:13px}
     <div class="hdr-l">
       <img src="logo.png" alt="Smart Squares, The Simple Flooring Solution">
       <span class="sep"></span>
-      <span class="ttl">Amazon US · Inventory</span>
+      <span class="ttl">Amazon US &amp; Canada · Inventory</span>
     </div>
+    <nav class="nav" aria-label="Trackers"><a href="#gs1" data-page="gs1"><span class="d"></span>GS1 switch</a><a href="#pallet" data-page="pallet"><span class="d"></span>Pallet conversion</a></nav>
     <div class="live"><i></i><span id="updated">Loading latest check…</span></div>
   </div>
 </header>
 
+<div class="page" id="page-gs1">
 <section class="hero">
   <div class="wrap">
     <div>
@@ -240,10 +263,93 @@ td.note{color:var(--ink-2);min-width:280px;max-width:400px;font-size:13px}
   </section>
 </main>
 
+</div>
+
+<div class="page" id="page-pallet" hidden>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="sq"><b></b><b></b><b></b><b></b></span>Box to pallet conversion · US &amp; Canada</div>
+      <h1>Pallet readiness<span>old 10-tile box ASINs</span></h1>
+      <p class="lead">Once an old 10-tile box ASIN is fully sold out, its listing becomes a pallet listing. The listing is shared between Amazon US and Canada, so it can only change when there are no box units left in either country. Otherwise buyers could get a box at a pallet price, or a pallet at a box price.</p>
+      <div class="take" id="pTake" hidden><span id="pTakeText"></span></div>
+      <div class="err" id="pErr">Couldn't load the latest numbers. Showing the last saved copy.</div>
+    </div>
+    <div class="ring-card" style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;gap:22px;align-items:center">
+        <div class="ring" role="img" id="pRingWrap" aria-label="Box ASINs ready for pallet">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a3934" stroke-width="12"/><circle id="pRingArc" cx="60" cy="60" r="52" fill="none" stroke="#94d40b" stroke-width="12" stroke-dasharray="0 400"/></svg>
+          <div class="v"><b id="pRingN">–</b><small>ready</small></div>
+        </div>
+        <div style="font-size:13.5px;color:#cfcdc7;max-width:220px">Old box ASINs with 0 units at Amazon in both the US and Canada.</div>
+      </div>
+      <div class="mk">
+        <div class="m"><small>US box units left</small><b id="pUs">–</b><span>at Amazon</span></div>
+        <div class="m"><small>Canada box units left</small><b id="pCa">–</b><span>at Amazon</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Pallet summary">
+    <button class="kpi c-ready" data-pjump="Ready for pallet"><div class="t"><span class="s"></span>Ready for pallet</div><div class="n" id="pk-ready">–</div><div class="h">0 units in US and Canada</div><span class="go">View ›</span></button>
+    <button class="kpi c-wca" data-pjump="Waiting on Canada"><div class="t"><span class="s"></span>Waiting on Canada</div><div class="n" id="pk-wca">–</div><div class="h">US is sold out, Canada isn't</div><span class="go">View ›</span></button>
+    <button class="kpi c-wus" data-pjump="Waiting on US"><div class="t"><span class="s"></span>Waiting on US</div><div class="n" id="pk-wus">–</div><div class="h">Canada is sold out, US isn't</div><span class="go">View ›</span></button>
+    <button class="kpi c-wboth" data-pjump="Waiting on both"><div class="t"><span class="s"></span>Waiting on both</div><div class="n" id="pk-wboth">–</div><div class="h">Stock left in both countries</div><span class="go">View ›</span></button>
+  </section>
+
+  <section class="sect">
+    <div class="sh"><div><h2>Closest to pallet<span class="count" id="pAttCount">0</span></h2><p>Ready now, or sold out in one country and waiting on the other.</p></div></div>
+    <div class="att" id="pAtt"></div>
+  </section>
+
+  <section class="sect" id="pAll">
+    <div class="sh"><div><h2>All old 10-tile box ASINs</h2><p>FBA units at Amazon, including Amazon Warehouse (used) units, since those would also sell under a pallet listing.</p></div></div>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Product line" id="pTabs">
+        <button data-fam="" aria-pressed="true">All lines</button>
+        <button data-fam="In A Snap" aria-pressed="false">In A Snap</button>
+        <button data-fam="Easy Street" aria-pressed="false">Easy Street</button>
+        <button data-fam="Walk in the Park" aria-pressed="false">Walk in the Park</button>
+      </div>
+      <div class="right"><select class="ctl" id="pStFilter" aria-label="Status"><option value="">All statuses</option><option>Ready for pallet</option><option>Waiting on Canada</option><option>Waiting on US</option><option>Waiting on both</option></select></div>
+    </div>
+    <div class="tw">
+      <table style="min-width:980px">
+        <thead><tr><th>Color</th><th>Old box ASIN</th><th>Status</th><th class="num">US units</th><th class="num">Canada units</th><th class="num">Total left</th><th>Comments</th></tr></thead>
+        <tbody id="pTb"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="foot">
+    <div class="fc">
+      <h3>How the pallet change works</h3>
+      <ol class="steps">
+        <li><span>Only the old 10-tile box ASINs are changed to pallets. Samples and GS1 ASINs aren't affected.</span></li>
+        <li><span>The listing is shared by Amazon US and Canada, so a change in one country shows in the other.</span></li>
+        <li><span>A box ASIN is ready only when it has 0 units at Amazon in both countries, including Amazon Warehouse units.</span></li>
+        <li><span>Until then it stays a 10-tile box listing, so no box is sold at a pallet price.</span></li>
+      </ol>
+    </div>
+    <div class="fc">
+      <h3>Status guide</h3>
+      <div class="legend">
+        <div><span class="pill c-ready"><i></i>Ready for pallet</span><span>0 in US and Canada.</span></div>
+        <div><span class="pill c-wca"><i></i>Waiting on Canada</span><span>Only Canada has units.</span></div>
+        <div><span class="pill c-wus"><i></i>Waiting on US</span><span>Only the US has units.</span></div>
+        <div><span class="pill c-wboth"><i></i>Waiting on both</span><span>Units in both countries.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
 <footer class="site-foot">
   <div class="wrap">
     <img src="logo.png" alt="Smart Squares">
-    <span>Amazon US inventory · Updated after each daily check</span>
+    <span>Amazon US &amp; Canada inventory · Updated after each daily check</span>
   </div>
 </footer>
 
@@ -1000,6 +1106,203 @@ td.note{color:var(--ink-2);min-width:280px;max-width:400px;font-size:13px}
   }
  ]
 }</script>
+<script id="pseed" type="application/json">{
+ "checkedAt": "2026-12-20T22:34:32Z",
+ "items": [
+  {
+   "id": "b087bk6634",
+   "order": 1,
+   "family": "Walk in the Park",
+   "color": "444 Granite",
+   "asin": "B087BK6634",
+   "usNew": 3,
+   "usUsed": 0,
+   "usTotal": 3,
+   "caNew": 3,
+   "caUsed": 0,
+   "caTotal": 3,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 3 units left; Canada has 3 units left. Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b087bghwjh",
+   "order": 2,
+   "family": "Walk in the Park",
+   "color": "377 Lace Agate",
+   "asin": "B087BGHWJH",
+   "usNew": 0,
+   "usUsed": 1,
+   "usTotal": 1,
+   "caNew": 1,
+   "caUsed": 0,
+   "caTotal": 1,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 1 unit left. Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b087bjfz21",
+   "order": 3,
+   "family": "Walk in the Park",
+   "color": "760 Gemstone",
+   "asin": "B087BJFZ21",
+   "usNew": 25,
+   "usUsed": 4,
+   "usTotal": 29,
+   "caNew": 25,
+   "caUsed": 0,
+   "caTotal": 25,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 29 units left (4 used / Amazon Warehouse); Canada has 25 units left. Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b087bf8f1b",
+   "order": 4,
+   "family": "Walk in the Park",
+   "color": "314 Copper Mine",
+   "asin": "B087BF8F1B",
+   "usNew": 6,
+   "usUsed": 2,
+   "usTotal": 8,
+   "caNew": 21,
+   "caUsed": 0,
+   "caTotal": 21,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 8 units left (2 used / Amazon Warehouse); Canada has 21 units left. Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b08chnlvlm",
+   "order": 5,
+   "family": "Easy Street",
+   "color": "815 Iron Frost",
+   "asin": "B08CHNLVLM",
+   "usNew": 0,
+   "usUsed": 5,
+   "usTotal": 5,
+   "caNew": 0,
+   "caUsed": 0,
+   "caTotal": 0,
+   "status": "Waiting on US",
+   "priority": 3,
+   "note": "US has 5 units left (5 used / Amazon Warehouse). Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b086jw4bld",
+   "order": 6,
+   "family": "Easy Street",
+   "color": "858 Acorn",
+   "asin": "B086JW4BLD",
+   "usNew": 9,
+   "usUsed": 20,
+   "usTotal": 29,
+   "caNew": 2,
+   "caUsed": 5,
+   "caTotal": 7,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 29 units left (20 used / Amazon Warehouse); Canada has 7 units left (5 used). Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b086jvh62v",
+   "order": 7,
+   "family": "Easy Street",
+   "color": "909 Lava",
+   "asin": "B086JVH62V",
+   "usNew": 0,
+   "usUsed": 1,
+   "usTotal": 1,
+   "caNew": 4,
+   "caUsed": 0,
+   "caTotal": 4,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 4 units left. Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b086jg9m44",
+   "order": 8,
+   "family": "Easy Street",
+   "color": "720 Oxford",
+   "asin": "B086JG9M44",
+   "usNew": 2,
+   "usUsed": 1,
+   "usTotal": 3,
+   "caNew": 2,
+   "caUsed": 0,
+   "caTotal": 2,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 3 units left (1 used / Amazon Warehouse); Canada has 2 units left. Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b085hzf5km",
+   "order": 9,
+   "family": "In A Snap",
+   "color": "388 Stonehenge",
+   "asin": "B085HZF5KM",
+   "usNew": 10,
+   "usUsed": 0,
+   "usTotal": 10,
+   "caNew": 5,
+   "caUsed": 1,
+   "caTotal": 6,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 10 units left; Canada has 6 units left (1 used). Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b086ym482n",
+   "order": 10,
+   "family": "In A Snap",
+   "color": "784 Ironside",
+   "asin": "B086YM482N",
+   "usNew": 1,
+   "usUsed": 0,
+   "usTotal": 1,
+   "caNew": 34,
+   "caUsed": 1,
+   "caTotal": 35,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 1 unit left; Canada has 35 units left (1 used). Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b085hz8wt2",
+   "order": 11,
+   "family": "In A Snap",
+   "color": "538 Crystal",
+   "asin": "B085HZ8WT2",
+   "usNew": 0,
+   "usUsed": 5,
+   "usTotal": 5,
+   "caNew": 0,
+   "caUsed": 3,
+   "caTotal": 3,
+   "status": "Waiting on both",
+   "priority": 4,
+   "note": "US has 5 units left (5 used / Amazon Warehouse); Canada has 3 units left (3 used). Keep it as a 10-tile box until both are at 0."
+  },
+  {
+   "id": "b085hzf62q",
+   "order": 12,
+   "family": "In A Snap",
+   "color": "384 Rustic Charm",
+   "asin": "B085HZF62Q",
+   "usNew": 0,
+   "usUsed": 0,
+   "usTotal": 0,
+   "caNew": 27,
+   "caUsed": 0,
+   "caTotal": 27,
+   "status": "Waiting on Canada",
+   "priority": 2,
+   "note": "Canada has 27 units left. Keep it as a 10-tile box until both are at 0."
+  }
+ ]
+}</script>
 <script>
 (function(){
   const ORDER=['Swap now','Swap soon','Selling old stock','On GS1'];
@@ -1017,8 +1320,8 @@ td.note{color:var(--ink-2);min-width:280px;max-width:400px;font-size:13px}
     const items=DATA.items, n=items.length;
     const cnt=Object.fromEntries(ORDER.map(a=>[a,items.filter(r=>r.action===a).length]));
     [['k-now','Swap now'],['k-soon','Swap soon'],['k-old','Selling old stock'],['k-gs1','On GS1']].forEach(([id,a])=>document.getElementById(id).textContent=cnt[a]);
-    const d=new Date(DATA.checkedAt);
-    document.getElementById('updated').textContent=isNaN(d)?'Live':'Last checked '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+    window.__gs1At=DATA.checkedAt;const d=new Date(DATA.checkedAt);
+    if(location.hash!=='#pallet')document.getElementById('updated').textContent=isNaN(d)?'Live':'Last checked '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
     // takeaway
     const parts=[];
     if(cnt['Swap now'])parts.push(`${cnt['Swap now']} ${cnt['Swap now']===1?'size needs':'sizes need'} to switch to GS1 now`);
@@ -1081,6 +1384,83 @@ td.note{color:var(--ink-2);min-width:280px;max-width:400px;font-size:13px}
   try{DATA=JSON.parse(document.getElementById('seed').textContent);}catch(e){}
   if(DATA)render();
   fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{DATA=d;render();}).catch(()=>{if(location.protocol!=='file:')document.getElementById('err').style.display='block';});
+})();
+</script>
+
+<script>
+(function(){
+  const PCLS={'Ready for pallet':'c-ready','Waiting on Canada':'c-wca','Waiting on US':'c-wus','Waiting on both':'c-wboth'};
+  const PORDER=['Ready for pallet','Waiting on Canada','Waiting on US','Waiting on both'];
+  const FAMS=['In A Snap','Easy Street','Walk in the Park'];
+  const st={fam:'',st:''}; let P=null; window.__pallet=()=>P;
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const fmt=v=>(v===null||v===undefined)?'—':Number(v).toLocaleString('en-US');
+  const pill=a=>{const p=el('span','pill '+(PCLS[a]||''));p.append(el('i'),document.createTextNode(a));return p;};
+  const asin=a=>{const s=el('span','asin');const l=el('a',null,a);l.href='https://www.amazon.com/dp/'+encodeURIComponent(a);l.target='_blank';l.rel='noopener';s.append(l);return s;};
+  const colorCell=c=>{const m=String(c).match(/^(\d+)\s+(.*)$/);const s=el('span','cname');if(m){s.append(el('em',null,m[1]),document.createTextNode(m[2]));}else s.textContent=c;return s;};
+  const units=(t,n,u)=>{const d=el('span');d.append(document.createTextNode(fmt(t)));if(u)d.append(el('span','sub',`${n} new · ${u} used`));return d;};
+  function render(){
+    const items=P.items,n=items.length;
+    const cnt=Object.fromEntries(PORDER.map(a=>[a,items.filter(r=>r.status===a).length]));
+    document.getElementById('pk-ready').textContent=cnt['Ready for pallet'];document.getElementById('pk-wca').textContent=cnt['Waiting on Canada'];document.getElementById('pk-wus').textContent=cnt['Waiting on US'];document.getElementById('pk-wboth').textContent=cnt['Waiting on both'];
+    const us=items.reduce((a,r)=>a+r.usTotal,0),ca=items.reduce((a,r)=>a+r.caTotal,0);
+    document.getElementById('pUs').textContent=fmt(us);document.getElementById('pCa').textContent=fmt(ca);
+    const C=2*Math.PI*52;document.getElementById('pRingArc').setAttribute('stroke-dasharray',`${C*cnt['Ready for pallet']/n} ${C}`);
+    document.getElementById('pRingN').textContent=`${cnt['Ready for pallet']}/${n}`;
+    document.getElementById('pRingWrap').setAttribute('aria-label',`${cnt['Ready for pallet']} of ${n} old box ASINs ready for pallet`);
+    let t;const r=cnt['Ready for pallet'],one=cnt['Waiting on Canada']+cnt['Waiting on US'];
+    if(r)t=`${r} old box ${r===1?'ASIN is':'ASINs are'} ready to change to a pallet listing.`;else t='No old box ASIN is ready for pallet yet.';
+    if(one)t+=` ${one} ${one===1?'is':'are'} sold out in one country and waiting on the other.`;
+    const tk=document.getElementById('pTake');tk.className='take'+(r?'':' warn');document.getElementById('pTakeText').textContent=t;tk.hidden=false;
+    const att=document.getElementById('pAtt');att.replaceChildren();
+    const list=items.filter(x=>x.priority<=3).sort((a,b)=>a.priority-b.priority||(a.usTotal+a.caTotal)-(b.usTotal+b.caTotal));
+    document.getElementById('pAttCount').textContent=list.length;
+    if(!list.length)att.append(el('div','empty','Nothing is close yet. Every old box ASIN still has units in both countries.'));
+    list.forEach(x=>{const c=el('article','ac '+PCLS[x.status]);c.append(el('div','bar'));const inn=el('div','in');
+      const top=el('div','top');const h=el('div');h.append(el('h3',null,`${x.color} · 10 Tiles`),el('div','fam',x.family));top.append(h,pill(x.status));
+      const nums=el('div','nums');nums.style.gridTemplateColumns='1fr 1fr';
+      const a=el('div');a.append(el('div','k','US units'),el('div','v',fmt(x.usTotal)));
+      const b=el('div');b.style.textAlign='right';b.append(el('div','k','Canada units'),el('div','v',fmt(x.caTotal)));nums.append(a,b);
+      const meta=el('div');meta.style.cssText='display:flex;justify-content:space-between;font-size:12px;color:var(--muted)';meta.append(el('span',null,'Old box ASIN'),asin(x.asin));
+      inn.append(top,nums,meta,el('p',null,x.note||''));c.append(inn);att.append(c);});
+    table();
+  }
+  function table(){
+    const tb=document.getElementById('pTb');tb.replaceChildren();
+    const rows=P.items.filter(x=>(!st.fam||x.family===st.fam)&&(!st.st||x.status===st.st)).sort((a,b)=>FAMS.indexOf(a.family)-FAMS.indexOf(b.family)||a.order-b.order);
+    if(!rows.length){const td=tb.insertRow().insertCell();td.colSpan=7;td.className='note';td.style.textAlign='center';td.style.padding='28px';td.textContent='No box ASINs match these filters.';return;}
+    let fam=null;
+    rows.forEach(x=>{
+      if(x.family!==fam){fam=x.family;const g=tb.insertRow();g.className='grp';const td=g.insertCell();td.colSpan=7;const gg=el('div','g');const sq=el('span','sq');for(let i=0;i<4;i++)sq.append(el('b'));gg.append(sq,document.createTextNode(fam),el('span',null,`${rows.filter(y=>y.family===fam).length} box ASINs`));td.append(gg);}
+      const tr=tb.insertRow();const c=(v,cls)=>{const td=tr.insertCell();if(cls)td.className=cls;if(v instanceof Node)td.append(v);else td.textContent=v;return td;};
+      c(colorCell(x.color));c(asin(x.asin));c(pill(x.status));
+      c(units(x.usTotal,x.usNew,x.usUsed),'num'+(x.usTotal?'':' z'));
+      c(units(x.caTotal,x.caNew,x.caUsed),'num'+(x.caTotal?'':' z'));
+      c(fmt(x.usTotal+x.caTotal),'num'+((x.usTotal+x.caTotal)?'':' z'));
+      c(x.note||'','note');
+    });
+  }
+  document.querySelectorAll('#pTabs button').forEach(b=>b.addEventListener('click',()=>{st.fam=b.dataset.fam;document.querySelectorAll('#pTabs button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));table();}));
+  document.getElementById('pStFilter').addEventListener('change',e=>{st.st=e.target.value;table();});
+  document.querySelectorAll('[data-pjump]').forEach(b=>b.addEventListener('click',()=>{st.st=b.dataset.pjump;document.getElementById('pStFilter').value=st.st;table();document.getElementById('pAll').scrollIntoView({behavior:'smooth'});}));
+  try{P=JSON.parse(document.getElementById('pseed').textContent);}catch(e){}
+  if(P)render();
+  fetch('pallet.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{P=d;render();window.__route&&window.__route();}).catch(()=>{if(location.protocol!=='file:')document.getElementById('pErr').style.display='block';});
+})();
+// router
+(function(){
+  const upd=document.getElementById('updated'); let gs1Text=null;
+  function stamp(iso){const d=new Date(iso);return isNaN(d)?'Live':'Last checked '+d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});}
+  window.__route=function(){
+    const pg=location.hash==='#pallet'?'pallet':'gs1';
+    document.getElementById('page-gs1').hidden=pg!=='gs1';document.getElementById('page-pallet').hidden=pg!=='pallet';
+    document.querySelectorAll('.nav a').forEach(a=>{const on=a.dataset.page===pg;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(pg==='pallet'){const P=window.__pallet&&window.__pallet();if(P)upd.textContent=stamp(P.checkedAt);}
+    else if(window.__gs1At){upd.textContent=stamp(window.__gs1At);}
+    document.title=pg==='pallet'?'Smart Squares · Pallet Conversion':'Smart Squares · GS1 ASIN Transition';
+  };
+  window.addEventListener('hashchange',()=>{window.__route();window.scrollTo(0,0);});
+  window.__route();
 })();
 </script>
 </body>
