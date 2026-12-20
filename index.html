@@ -171,6 +171,18 @@ td.note{color:var(--ink-2);min-width:280px;max-width:400px;font-size:13px}
 td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
 @media (max-width:900px){.hdr .ttl,.hdr .sep{display:none}}
 @media (max-width:720px){.hdr .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.nav{order:3;width:100%}.nav a{flex:1;justify-content:center}}
+
+.xlink{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 22px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.xlink:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(28,27,25,.04),0 16px 36px -14px rgba(28,27,25,.22)}
+.xlink:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.xlink.back{border-left-color:var(--green)}
+.xlink .xl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.xlink small{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.xlink b{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.xlink span.d{font-size:13.5px;color:var(--ink-2)}
+.xlink .btn{flex:none;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:8px;white-space:nowrap}
+@media (max-width:560px){.xlink{flex-direction:column;align-items:stretch}.xlink .btn{text-align:center}}
+.nav a{font-size:13.5px;padding:9px 16px}
 </style>
 </head>
 <body>
@@ -213,6 +225,11 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
     <button class="kpi c-old" data-jump="Selling old stock"><div class="t"><span class="s"></span>Selling old stock</div><div class="n" id="k-old">–</div><div class="h">Old ASIN still live for now</div><span class="go">View ›</span></button>
     <button class="kpi c-gs1" data-jump="On GS1"><div class="t"><span class="s"></span>On GS1 ASIN</div><div class="n" id="k-gs1">–</div><div class="h">Switch complete</div><span class="go">View ›</span></button>
   </section>
+
+  <a class="xlink" href="#pallet" id="toPallet">
+    <div class="xl"><small>Also tracking</small><b>Pallet conversion · US &amp; Canada</b><span class="d" id="toPalletText">Which old 10-tile box ASINs are sold out in both countries and ready to become pallet listings.</span></div>
+    <span class="btn">Open pallet tracker →</span>
+  </a>
 
   <section class="sect" id="attention">
     <div class="sh"><div><h2>Needs attention<span class="count" id="attCount">0</span></h2><p>Sizes to switch now or very soon. Old units left at Amazon, and the GS1 units ready to take over.</p></div></div>
@@ -298,6 +315,11 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
     <button class="kpi c-wus" data-pjump="Waiting on US"><div class="t"><span class="s"></span>Waiting on US</div><div class="n" id="pk-wus">–</div><div class="h">Canada is sold out, US isn't</div><span class="go">View ›</span></button>
     <button class="kpi c-wboth" data-pjump="Waiting on both"><div class="t"><span class="s"></span>Waiting on both</div><div class="n" id="pk-wboth">–</div><div class="h">Stock left in both countries</div><span class="go">View ›</span></button>
   </section>
+
+  <a class="xlink back" href="#gs1">
+    <div class="xl"><small>Also tracking</small><b>GS1 ASIN switch · samples &amp; 10-tile boxes</b><span class="d" id="toGs1Text">Which colors have moved from the old ASIN to the new GS1 barcode ASIN.</span></div>
+    <span class="btn">Open GS1 tracker →</span>
+  </a>
 
   <section class="sect">
     <div class="sh"><div><h2>Closest to pallet<span class="count" id="pAttCount">0</span></h2><p>Ready now, or sold out in one country and waiting on the other.</p></div></div>
@@ -1406,7 +1428,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
     const us=items.reduce((a,r)=>a+r.usTotal,0),ca=items.reduce((a,r)=>a+r.caTotal,0);
     document.getElementById('pUs').textContent=fmt(us);document.getElementById('pCa').textContent=fmt(ca);
     const C=2*Math.PI*52;document.getElementById('pRingArc').setAttribute('stroke-dasharray',`${C*cnt['Ready for pallet']/n} ${C}`);
-    document.getElementById('pRingN').textContent=`${cnt['Ready for pallet']}/${n}`;
+    document.getElementById('pRingN').textContent=`${cnt['Ready for pallet']}/${n}`;const tp=document.getElementById('toPalletText');if(tp)tp.textContent=`${cnt['Ready for pallet']} of ${n} old box ASINs ready for pallet · ${fmt(us)} units left in the US, ${fmt(ca)} in Canada.`;
     document.getElementById('pRingWrap').setAttribute('aria-label',`${cnt['Ready for pallet']} of ${n} old box ASINs ready for pallet`);
     let t;const r=cnt['Ready for pallet'],one=cnt['Waiting on Canada']+cnt['Waiting on US'];
     if(r)t=`${r} old box ${r===1?'ASIN is':'ASINs are'} ready to change to a pallet listing.`;else t='No old box ASIN is ready for pallet yet.';
