@@ -302,7 +302,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
       </div>
       <div class="mk">
         <div class="m"><small>US box units left</small><b id="pUs">–</b><span>at Amazon</span></div>
-        <div class="m"><small>Canada box units left</small><b id="pCa">–</b><span>at Amazon</span></div>
+        <div class="m"><small>Canada-only box units</small><b id="pCa">–</b><span>at Amazon</span></div>
       </div>
     </div>
   </div>
@@ -327,7 +327,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
   </section>
 
   <section class="sect" id="pAll">
-    <div class="sh"><div><h2>All old 10-tile box ASINs</h2><p>FBA units at Amazon, including Amazon Warehouse (used) units, since those would also sell under a pallet listing.</p></div></div>
+    <div class="sh"><div><h2>All old 10-tile box ASINs</h2><p>FBA units at Amazon, including Amazon Warehouse (used) units, since those would also sell under a pallet listing. Some US units are also offered to Canadian buyers. Those are counted once, under the US.</p></div></div>
     <div class="tools">
       <div class="tabs" role="group" aria-label="Product line" id="pTabs">
         <button data-fam="" aria-pressed="true">All lines</button>
@@ -339,7 +339,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
     </div>
     <div class="tw">
       <table style="min-width:980px">
-        <thead><tr><th>Color</th><th>Old box ASIN</th><th>Status</th><th class="num">US units</th><th class="num">Canada units</th><th class="num">Total left</th><th>Comments</th></tr></thead>
+        <thead><tr><th>Color</th><th>Old box ASIN</th><th>Status</th><th class="num">US units</th><th class="num">Canada-only units</th><th class="num">Total left</th><th>Comments</th></tr></thead>
         <tbody id="pTb"></tbody>
       </table>
     </div>
@@ -1129,7 +1129,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
  ]
 }</script>
 <script id="pseed" type="application/json">{
- "checkedAt": "2026-12-20T22:34:32Z",
+ "checkedAt": "2026-12-20T22:48:38Z",
  "items": [
   {
    "id": "b087bk6634",
@@ -1140,12 +1140,13 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "usNew": 3,
    "usUsed": 0,
    "usTotal": 3,
-   "caNew": 3,
+   "caNew": 0,
    "caUsed": 0,
-   "caTotal": 3,
-   "status": "Waiting on both",
-   "priority": 4,
-   "note": "US has 3 units left; Canada has 3 units left. Keep it as a 10-tile box until both are at 0."
+   "caTotal": 0,
+   "status": "Waiting on US",
+   "priority": 3,
+   "note": "US has 3 units left. 3 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 3
   },
   {
    "id": "b087bghwjh",
@@ -1161,7 +1162,8 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "caTotal": 1,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 1 unit left. Keep it as a 10-tile box until both are at 0."
+   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 1 unit of its own. Keep it as a 10-tile box until both are at 0.",
+   "caShared": 0
   },
   {
    "id": "b087bjfz21",
@@ -1172,12 +1174,13 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "usNew": 25,
    "usUsed": 4,
    "usTotal": 29,
-   "caNew": 25,
+   "caNew": 0,
    "caUsed": 0,
-   "caTotal": 25,
-   "status": "Waiting on both",
-   "priority": 4,
-   "note": "US has 29 units left (4 used / Amazon Warehouse); Canada has 25 units left. Keep it as a 10-tile box until both are at 0."
+   "caTotal": 0,
+   "status": "Waiting on US",
+   "priority": 3,
+   "note": "US has 29 units left (4 used / Amazon Warehouse). 25 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 25
   },
   {
    "id": "b087bf8f1b",
@@ -1188,12 +1191,13 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "usNew": 6,
    "usUsed": 2,
    "usTotal": 8,
-   "caNew": 21,
+   "caNew": 15,
    "caUsed": 0,
-   "caTotal": 21,
+   "caTotal": 15,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 8 units left (2 used / Amazon Warehouse); Canada has 21 units left. Keep it as a 10-tile box until both are at 0."
+   "note": "US has 8 units left (2 used / Amazon Warehouse); Canada has 15 units of its own. 6 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 6
   },
   {
    "id": "b08chnlvlm",
@@ -1209,7 +1213,8 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "caTotal": 0,
    "status": "Waiting on US",
    "priority": 3,
-   "note": "US has 5 units left (5 used / Amazon Warehouse). Keep it as a 10-tile box until both are at 0."
+   "note": "US has 5 units left (5 used / Amazon Warehouse). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 0
   },
   {
    "id": "b086jw4bld",
@@ -1220,12 +1225,13 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "usNew": 9,
    "usUsed": 20,
    "usTotal": 29,
-   "caNew": 2,
-   "caUsed": 5,
-   "caTotal": 7,
-   "status": "Waiting on both",
-   "priority": 4,
-   "note": "US has 29 units left (20 used / Amazon Warehouse); Canada has 7 units left (5 used). Keep it as a 10-tile box until both are at 0."
+   "caNew": 0,
+   "caUsed": 0,
+   "caTotal": 0,
+   "status": "Waiting on US",
+   "priority": 3,
+   "note": "US has 29 units left (20 used / Amazon Warehouse). 7 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 7
   },
   {
    "id": "b086jvh62v",
@@ -1241,7 +1247,8 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "caTotal": 4,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 4 units left. Keep it as a 10-tile box until both are at 0."
+   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 4 units of its own. Keep it as a 10-tile box until both are at 0.",
+   "caShared": 0
   },
   {
    "id": "b086jg9m44",
@@ -1252,12 +1259,13 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "usNew": 2,
    "usUsed": 1,
    "usTotal": 3,
-   "caNew": 2,
+   "caNew": 0,
    "caUsed": 0,
-   "caTotal": 2,
-   "status": "Waiting on both",
-   "priority": 4,
-   "note": "US has 3 units left (1 used / Amazon Warehouse); Canada has 2 units left. Keep it as a 10-tile box until both are at 0."
+   "caTotal": 0,
+   "status": "Waiting on US",
+   "priority": 3,
+   "note": "US has 3 units left (1 used / Amazon Warehouse). 2 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 2
   },
   {
    "id": "b085hzf5km",
@@ -1268,12 +1276,13 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "usNew": 10,
    "usUsed": 0,
    "usTotal": 10,
-   "caNew": 5,
+   "caNew": 0,
    "caUsed": 1,
-   "caTotal": 6,
+   "caTotal": 1,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 10 units left; Canada has 6 units left (1 used). Keep it as a 10-tile box until both are at 0."
+   "note": "US has 10 units left; Canada has 1 unit of its own (1 used). 5 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 5
   },
   {
    "id": "b086ym482n",
@@ -1289,7 +1298,8 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "caTotal": 35,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 1 unit left; Canada has 35 units left (1 used). Keep it as a 10-tile box until both are at 0."
+   "note": "US has 1 unit left; Canada has 35 units of its own (1 used). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 0
   },
   {
    "id": "b085hz8wt2",
@@ -1301,11 +1311,12 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "usUsed": 5,
    "usTotal": 5,
    "caNew": 0,
-   "caUsed": 3,
-   "caTotal": 3,
-   "status": "Waiting on both",
-   "priority": 4,
-   "note": "US has 5 units left (5 used / Amazon Warehouse); Canada has 3 units left (3 used). Keep it as a 10-tile box until both are at 0."
+   "caUsed": 0,
+   "caTotal": 0,
+   "status": "Waiting on US",
+   "priority": 3,
+   "note": "US has 5 units left (5 used / Amazon Warehouse). 3 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 3
   },
   {
    "id": "b085hzf62q",
@@ -1321,7 +1332,8 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
    "caTotal": 27,
    "status": "Waiting on Canada",
    "priority": 2,
-   "note": "Canada has 27 units left. Keep it as a 10-tile box until both are at 0."
+   "note": "Canada has 27 units of its own. Keep it as a 10-tile box until both are at 0.",
+   "caShared": 0
   }
  ]
 }</script>
@@ -1420,7 +1432,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
   const pill=a=>{const p=el('span','pill '+(PCLS[a]||''));p.append(el('i'),document.createTextNode(a));return p;};
   const asin=a=>{const s=el('span','asin');const l=el('a',null,a);l.href='https://www.amazon.com/dp/'+encodeURIComponent(a);l.target='_blank';l.rel='noopener';s.append(l);return s;};
   const colorCell=c=>{const m=String(c).match(/^(\d+)\s+(.*)$/);const s=el('span','cname');if(m){s.append(el('em',null,m[1]),document.createTextNode(m[2]));}else s.textContent=c;return s;};
-  const units=(t,n,u)=>{const d=el('span');d.append(document.createTextNode(fmt(t)));if(u)d.append(el('span','sub',`${n} new · ${u} used`));return d;};
+  const units=(t,n,u,sh)=>{const d=el('span');d.append(document.createTextNode(fmt(t)));if(u)d.append(el('span','sub',`${n} new · ${u} used`));if(sh)d.append(el('span','sub',`+${sh} US units also listed in Canada`));return d;};
   function render(){
     const items=P.items,n=items.length;
     const cnt=Object.fromEntries(PORDER.map(a=>[a,items.filter(r=>r.status===a).length]));
@@ -1442,7 +1454,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
       const top=el('div','top');const h=el('div');h.append(el('h3',null,`${x.color} · 10 Tiles`),el('div','fam',x.family));top.append(h,pill(x.status));
       const nums=el('div','nums');nums.style.gridTemplateColumns='1fr 1fr';
       const a=el('div');a.append(el('div','k','US units'),el('div','v',fmt(x.usTotal)));
-      const b=el('div');b.style.textAlign='right';b.append(el('div','k','Canada units'),el('div','v',fmt(x.caTotal)));nums.append(a,b);
+      const b=el('div');b.style.textAlign='right';b.append(el('div','k','Canada-only units'),el('div','v',fmt(x.caTotal)));nums.append(a,b);
       const meta=el('div');meta.style.cssText='display:flex;justify-content:space-between;font-size:12px;color:var(--muted)';meta.append(el('span',null,'Old box ASIN'),asin(x.asin));
       inn.append(top,nums,meta,el('p',null,x.note||''));c.append(inn);att.append(c);});
     table();
@@ -1457,7 +1469,7 @@ td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
       const tr=tb.insertRow();const c=(v,cls)=>{const td=tr.insertCell();if(cls)td.className=cls;if(v instanceof Node)td.append(v);else td.textContent=v;return td;};
       c(colorCell(x.color));c(asin(x.asin));c(pill(x.status));
       c(units(x.usTotal,x.usNew,x.usUsed),'num'+(x.usTotal?'':' z'));
-      c(units(x.caTotal,x.caNew,x.caUsed),'num'+(x.caTotal?'':' z'));
+      c(units(x.caTotal,x.caNew,x.caUsed,x.caShared),'num'+(x.caTotal?'':' z'));
       c(fmt(x.usTotal+x.caTotal),'num'+((x.usTotal+x.caTotal)?'':' z'));
       c(x.note||'','note');
     });
