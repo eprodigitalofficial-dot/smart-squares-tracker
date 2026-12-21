@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T22:10:44Z",
+ "checkedAt": "2026-12-21T17:46:58Z",
  "items": [
   {
    "order": 1,
@@ -21,7 +21,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "witp-granite-sample"
+   "id": "witp-granite-sample",
+   "oldFbmSku": "Carpet-WalkInThePark-Granite-Sample",
+   "newFbmSku": "Carpet-walkinthe-granite-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 2,
@@ -43,7 +48,12 @@
    "action": "Swap soon",
    "priority": 2,
    "note": "Only 3 units left on the old ASIN. Swap to the GS1 ASIN when it hits 0.",
-   "id": "witp-granite-10"
+   "id": "witp-granite-10",
+   "oldFbmSku": "Carpet-WalkInThePark-Granite-1Box",
+   "newFbmSku": "Carpet-WalkinthePark-Granite-Box-FBM-B",
+   "liveFbmQty": 500,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 3,
@@ -65,7 +75,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "witp-lace-agate-sample"
+   "id": "witp-lace-agate-sample",
+   "oldFbmSku": "Carpet-WalkInThePark-LaceAgate-Sample",
+   "newFbmSku": "Carpet-walkinth-laceagate-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 4,
@@ -87,7 +102,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "witp-lace-agate-10"
+   "id": "witp-lace-agate-10",
+   "oldFbmSku": "Carpet-WalkInThePark-LaceAgate-1Box",
+   "newFbmSku": "Carpet-WalkinthePark-LaceAgate-Box-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 5,
@@ -109,7 +129,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "witp-gemstone-sample"
+   "id": "witp-gemstone-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-walkinth-gemstonr-8\"Sample-FBAM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 6,
@@ -131,7 +156,12 @@
    "action": "Selling old stock",
    "priority": 3,
    "note": "Old ASIN still has FBA stock, so it stays in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out.",
-   "id": "witp-gemstone-10"
+   "id": "witp-gemstone-10",
+   "oldFbmSku": "Carpet-WalkInThePark-Gemstone-1Box",
+   "newFbmSku": "Carpet-WalkinthePark-Gemstone-Box-FBM-B",
+   "liveFbmQty": 499,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 7,
@@ -149,11 +179,16 @@
    "newAvailable": 46,
    "newOnHand": 46,
    "newInbound": 0,
-   "newListing": "Closed",
+   "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "Switched to the GS1 ASIN. Old ASIN is closed. The GS1 FBA listing (46 units) is still closed, so reopen it so the FBA stock can sell.",
-   "id": "witp-copper-mine-sample"
+   "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
+   "id": "witp-copper-mine-sample",
+   "oldFbmSku": "Carpet-WalkInThePark-CopperMine-Sample",
+   "newFbmSku": "Carpet-walkin-coppermine-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 8,
@@ -175,7 +210,12 @@
    "action": "Selling old stock",
    "priority": 3,
    "note": "Old ASIN still has FBA stock, so it stays in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out.",
-   "id": "witp-copper-mine-10"
+   "id": "witp-copper-mine-10",
+   "oldFbmSku": "Carpet-WalkInThePark-CopperMine-1Box",
+   "newFbmSku": "Carpet-WalkintheP-CopperMine-Box-FBM-B",
+   "liveFbmQty": 699,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 9,
@@ -197,7 +237,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "es-iron-frost-sample"
+   "id": "es-iron-frost-sample",
+   "oldFbmSku": "SS-Carpet-EasyStreet-IronFrost-Sample",
+   "newFbmSku": "Carpet-easystre-ironfrost-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 10,
@@ -219,7 +264,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "es-iron-frost-10"
+   "id": "es-iron-frost-10",
+   "oldFbmSku": "Carpet-EasyStreet-IronFrost-1Box",
+   "newFbmSku": "Carpet-EasyStreet-IronFrost-Box-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 11,
@@ -234,14 +284,19 @@
    "oldOnHand": 0,
    "newAsin": "B0GS3C62TY",
    "newFbaSku": "Carpet-easystreet-porcel-8\"Sample-FBA-V2",
-   "newAvailable": 103,
-   "newOnHand": 117,
+   "newAvailable": 101,
+   "newOnHand": 115,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "es-porcelain-sample"
+   "id": "es-porcelain-sample",
+   "oldFbmSku": "EasyStreet-Porcelain-Sample-FBM",
+   "newFbmSku": "Carpet-easystr-porcelain-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 12,
@@ -256,14 +311,21 @@
    "oldOnHand": null,
    "newAsin": "B0C2ZJPV4R",
    "newFbaSku": "Carpet-EasyStreet-Porcelain-Box-FBA-V2",
-   "newAvailable": 6,
-   "newOnHand": 6,
+   "newAvailable": 0,
+   "newOnHand": 0,
    "newInbound": 9,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "es-porcelain-10"
+   "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent. The GS1 ASIN FBA listing has 0 available units.",
+   "id": "es-porcelain-10",
+   "oldFbmSku": null,
+   "newFbmSku": "EasyStreet-Porcelain-Box-FBM",
+   "liveFbmQty": 678,
+   "liveFbmListing": "Active",
+   "issues": [
+    "The GS1 ASIN FBA listing has 0 available units."
+   ]
   },
   {
    "order": 13,
@@ -278,14 +340,19 @@
    "oldOnHand": 0,
    "newAsin": "B0GS2ZT432",
    "newFbaSku": "Carpet-easystreet-acorn-8\"Sample-FBA-V2",
-   "newAvailable": 32,
+   "newAvailable": 33,
    "newOnHand": 55,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "es-acorn-sample"
+   "id": "es-acorn-sample",
+   "oldFbmSku": "Carpet-EasyStreaet-Acorn-Sample",
+   "newFbmSku": "Carpet-easystreet-acorn-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 14,
@@ -307,7 +374,12 @@
    "action": "Selling old stock",
    "priority": 3,
    "note": "Old ASIN still has FBA stock, so it stays in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out.",
-   "id": "es-acorn-10"
+   "id": "es-acorn-10",
+   "oldFbmSku": "Carpet-EasyStreet-Acorn-1Box",
+   "newFbmSku": "Carpet-EasyStreet-Acorn-Box-FBM-B",
+   "liveFbmQty": 783,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 15,
@@ -329,7 +401,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "es-lava-sample"
+   "id": "es-lava-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-easystreet-lava-8\"Sample-FBM-B",
+   "liveFbmQty": 700,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 16,
@@ -351,7 +428,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "es-lava-10"
+   "id": "es-lava-10",
+   "oldFbmSku": "Carpet-EasyStreet-Lava-1Box",
+   "newFbmSku": "Carpet-EasyStreet-Lava-Box-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 17,
@@ -366,14 +448,19 @@
    "oldOnHand": null,
    "newAsin": "B0GS35HHNS",
    "newFbaSku": "Carpet-easystree-millsto-8\"Sample-FBA-V2",
-   "newAvailable": 11,
+   "newAvailable": 12,
    "newOnHand": 19,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "es-millstone-sample"
+   "id": "es-millstone-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-easystre-millstone-8\"Sample-FBM-B",
+   "liveFbmQty": 793,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 18,
@@ -388,14 +475,19 @@
    "oldOnHand": null,
    "newAsin": "B0C2ZL5PXL",
    "newFbaSku": "Carpet-EasyStreet-Millstone-Box-FBA-V2",
-   "newAvailable": 12,
-   "newOnHand": 16,
+   "newAvailable": 6,
+   "newOnHand": 10,
    "newInbound": 24,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "es-millstone-10"
+   "id": "es-millstone-10",
+   "oldFbmSku": null,
+   "newFbmSku": "EasyStreet-Millstone-Box-FBM",
+   "liveFbmQty": 682,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 19,
@@ -410,14 +502,19 @@
    "oldOnHand": null,
    "newAsin": "B0GS373T2B",
    "newFbaSku": "Carpet-easystreet-oxford-8\"Sample-FBA-V2",
-   "newAvailable": 50,
+   "newAvailable": 51,
    "newOnHand": 89,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "es-oxford-sample"
+   "id": "es-oxford-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-easystreet-oxford-8\"Sample-FBM-B",
+   "liveFbmQty": 784,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 20,
@@ -438,8 +535,13 @@
    "newListing": "Closed",
    "action": "Swap soon",
    "priority": 2,
-   "note": "Only 1 unit left on the old ASIN. Get the GS1 ASIN ready to go into the parent.",
-   "id": "es-oxford-10"
+   "note": "Only 1 unit left on the old ASIN. Swap to the GS1 ASIN when it hits 0.",
+   "id": "es-oxford-10",
+   "oldFbmSku": "Carpet-EasyStreet-Oxford-1Box",
+   "newFbmSku": "Carpet-EasyStreet-Oxford-Box-FBM-B",
+   "liveFbmQty": 664,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 21,
@@ -454,14 +556,19 @@
    "oldOnHand": null,
    "newAsin": "B0GS3185GX",
    "newFbaSku": "Carpet-easystreet-casama-8\"Sample-FBA-V2",
-   "newAvailable": 124,
+   "newAvailable": 125,
    "newOnHand": 175,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "es-casa-marina-sample"
+   "id": "es-casa-marina-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-easystr-casamarina-8\"Sample-FBM-B",
+   "liveFbmQty": 908,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 22,
@@ -483,7 +590,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "es-casa-marina-10"
+   "id": "es-casa-marina-10",
+   "oldFbmSku": null,
+   "newFbmSku": "EasyStreet-CasaMarina-Box-FBM",
+   "liveFbmQty": 800,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 23,
@@ -505,7 +617,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "ias-stonehenge-sample"
+   "id": "ias-stonehenge-sample",
+   "oldFbmSku": "Carpet-InASnap-Stonehenge-Sample",
+   "newFbmSku": "Carpet-inasnap-stonehenge-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 24,
@@ -516,8 +633,8 @@
    "inParent": "Old ASIN",
    "oldAsin": "B085HZF5KM",
    "oldFbaSku": "Carpet-InASnap-Stonehenge-1Box-FBA",
-   "oldAvailable": 3,
-   "oldOnHand": 3,
+   "oldAvailable": 2,
+   "oldOnHand": 2,
    "newAsin": "B0GMSVSWJV",
    "newFbaSku": "Carpet-InaSnap-Stonehenge-Box-FBA-V2",
    "newAvailable": 120,
@@ -526,8 +643,13 @@
    "newListing": "Closed",
    "action": "Swap soon",
    "priority": 2,
-   "note": "Only 3 units left on the old ASIN. Swap to the GS1 ASIN when it hits 0.",
-   "id": "ias-stonehenge-10"
+   "note": "Only 2 units left on the old ASIN. Swap to the GS1 ASIN when it hits 0.",
+   "id": "ias-stonehenge-10",
+   "oldFbmSku": "Carpet-InASnap-Stonehenge-1Box",
+   "newFbmSku": "Carpet-InaSnap-Stonehenge-Box-FBM-B",
+   "liveFbmQty": 109,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 25,
@@ -549,7 +671,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "ias-ironside-sample"
+   "id": "ias-ironside-sample",
+   "oldFbmSku": "Carpet-InASnap-Ironside-Sample",
+   "newFbmSku": "Carpet-inasnap-ironside-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 26,
@@ -564,14 +691,19 @@
    "oldOnHand": 0,
    "newAsin": "B0GMSB2BJH",
    "newFbaSku": "Carpet-InaSnap-Ironside-Box-FBA-V2",
-   "newAvailable": 46,
-   "newOnHand": 78,
+   "newAvailable": 48,
+   "newOnHand": 80,
    "newInbound": 70,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "ias-ironside-10"
+   "id": "ias-ironside-10",
+   "oldFbmSku": "Carpet-InASnap-Ironside-1Box",
+   "newFbmSku": "Carpet-InaSnap-Ironside-Box-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 27,
@@ -586,14 +718,19 @@
    "oldOnHand": 0,
    "newAsin": "B0GRPWSWSL",
    "newFbaSku": "Carpet-inasnap-crystal-8\"Sample-FBA-V2",
-   "newAvailable": 292,
-   "newOnHand": 292,
+   "newAvailable": 291,
+   "newOnHand": 291,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "ias-crystal-sample"
+   "id": "ias-crystal-sample",
+   "oldFbmSku": "Carpet-InASnap-Crystal-Sample",
+   "newFbmSku": "Carpet-inasnap-crystal-8\"Sample-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 28,
@@ -615,7 +752,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "ias-crystal-10"
+   "id": "ias-crystal-10",
+   "oldFbmSku": "Carpet-InASnap-Crystal-1Box",
+   "newFbmSku": "Carpet-InaSnap-Crystal-Box-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 29,
@@ -637,7 +779,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "ias-rustic-charm-sample"
+   "id": "ias-rustic-charm-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-inasnap-rusticchar-8\"Sample-FBM-B",
+   "liveFbmQty": 999,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 30,
@@ -659,7 +806,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "Old ASIN is closed. GS1 ASIN is live in the parent.",
-   "id": "ias-rustic-charm-10"
+   "id": "ias-rustic-charm-10",
+   "oldFbmSku": "Carpet-InASnap-RusticCharm-1Box",
+   "newFbmSku": "Carpet-InaSnap-RusticCharm-Box-FBM-B",
+   "liveFbmQty": 1000,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 31,
@@ -681,7 +833,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "ias-bayside-sample"
+   "id": "ias-bayside-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-inasnap-bayside-8\"Sample-FBM-B",
+   "liveFbmQty": 978,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 32,
@@ -703,7 +860,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "ias-bayside-10"
+   "id": "ias-bayside-10",
+   "oldFbmSku": null,
+   "newFbmSku": "SM-InASnap-Bayside-Box-FBM",
+   "liveFbmQty": 603,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 33,
@@ -718,14 +880,19 @@
    "oldOnHand": null,
    "newAsin": "B0GRPDPRHF",
    "newFbaSku": "Carpet-inasnap-claystone-8\"Sample-FBA-V2",
-   "newAvailable": 37,
-   "newOnHand": 43,
+   "newAvailable": 34,
+   "newOnHand": 42,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "ias-claystone-sample"
+   "id": "ias-claystone-sample",
+   "oldFbmSku": null,
+   "newFbmSku": "Carpet-inasnap-claystone-8\"Sample-FBM-B",
+   "liveFbmQty": 991,
+   "liveFbmListing": "Active",
+   "issues": []
   },
   {
    "order": 34,
@@ -747,7 +914,12 @@
    "action": "On GS1",
    "priority": 4,
    "note": "No old duplicate ASIN found. GS1 ASIN is live in the parent.",
-   "id": "ias-claystone-10"
+   "id": "ias-claystone-10",
+   "oldFbmSku": null,
+   "newFbmSku": "SM-InASnap-Claystone-Box-FBM",
+   "liveFbmQty": 525,
+   "liveFbmListing": "Active",
+   "issues": []
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T22:48:38Z",
+ "checkedAt": "2026-12-21T17:46:58Z",
  "items": [
   {
    "id": "b087bk6634",
@@ -59,14 +59,14 @@
    "color": "314 Copper Mine",
    "asin": "B087BF8F1B",
    "usNew": 6,
-   "usUsed": 2,
-   "usTotal": 8,
+   "usUsed": 1,
+   "usTotal": 7,
    "caNew": 15,
    "caUsed": 0,
    "caTotal": 15,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 8 units left (2 used / Amazon Warehouse); Canada has 15 units of its own. 6 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "note": "US has 7 units left (1 used / Amazon Warehouse); Canada has 15 units of its own. 6 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
    "caShared": 6
   },
   {
@@ -126,16 +126,16 @@
    "family": "Easy Street",
    "color": "720 Oxford",
    "asin": "B086JG9M44",
-   "usNew": 2,
+   "usNew": 1,
    "usUsed": 1,
-   "usTotal": 3,
+   "usTotal": 2,
    "caNew": 0,
    "caUsed": 0,
    "caTotal": 0,
    "status": "Waiting on US",
    "priority": 3,
-   "note": "US has 3 units left (1 used / Amazon Warehouse). 2 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
-   "caShared": 2
+   "note": "US has 2 units left (1 used / Amazon Warehouse). 1 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 1
   },
   {
    "id": "b085hzf5km",
@@ -143,15 +143,15 @@
    "family": "In A Snap",
    "color": "388 Stonehenge",
    "asin": "B085HZF5KM",
-   "usNew": 10,
+   "usNew": 8,
    "usUsed": 0,
-   "usTotal": 10,
+   "usTotal": 8,
    "caNew": 0,
    "caUsed": 1,
    "caTotal": 1,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 10 units left; Canada has 1 unit of its own (1 used). 5 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "note": "US has 8 units left; Canada has 1 unit of its own (1 used). 5 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
    "caShared": 5
   },
   {
