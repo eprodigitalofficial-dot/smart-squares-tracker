@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T17:46:58Z",
+ "checkedAt": "2026-12-21T18:16:55Z",
  "items": [
   {
    "order": 1,
@@ -14,8 +14,8 @@
    "oldOnHand": 0,
    "newAsin": "B0GT6PPQP8",
    "newFbaSku": "Carpet-walkin-granite-8\"Sample-FBA-V2",
-   "newAvailable": 56,
-   "newOnHand": 56,
+   "newAvailable": 55,
+   "newOnHand": 55,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
@@ -556,7 +556,7 @@
    "oldOnHand": null,
    "newAsin": "B0GS3185GX",
    "newFbaSku": "Carpet-easystreet-casama-8\"Sample-FBA-V2",
-   "newAvailable": 125,
+   "newAvailable": 126,
    "newOnHand": 175,
    "newInbound": 0,
    "newListing": "Active",
