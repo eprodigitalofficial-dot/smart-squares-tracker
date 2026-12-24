@@ -62,8 +62,10 @@
     }, 44);
     return out || [`P|${mk}|${a}|timeout`];
   }
-  async function pool(jobs, n) { const res = []; let i = 0; const frames = [...Array(n)].map(mkFrame);
-    await Promise.all(frames.map(async (f) => { while (i < jobs.length) { const j = i++; const r = await jobs[j](f); res[j] = r; SS.progress = `${res.filter((x) => x !== undefined).length}/${jobs.length}`; } }));
+  async function pool(jobs, n, key) { let store = {}; try { store = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    const res = jobs.map((_, j) => store[j]); let i = 0; const frames = [...Array(n)].map(mkFrame);
+    const left = () => res.filter((x) => x !== undefined).length;
+    await Promise.all(frames.map(async (f) => { while (i < jobs.length) { const j = i++; if (res[j] !== undefined) continue; const r = await jobs[j](f); res[j] = r; store[j] = r; try { localStorage.setItem(key, JSON.stringify(store)); } catch (e) {} SS.progress = `${left()}/${jobs.length}`; } }));
     frames.forEach((f) => f.remove()); return res.flat(); }
   SS.run = async (mk) => {
     SS.state = 'running'; SS.lines = [];
@@ -74,7 +76,7 @@
       Object.entries(CFG.parents).forEach(([fam, url]) => jobs.push((f) => parent(f, fam, url)));
     }
     CFG.pallet.forEach((a) => jobs.push((f) => fbaAsin(f, mk, a)));
-    let lines = await pool(jobs, 3);
+    let lines = await pool(jobs, 3, 'SSjob_' + mk + '_' + new Date().toISOString().slice(0,10));
     // retry anything not found or timed out, once, one at a time
     const again = lines.map((l, i) => [l, i]).filter(([l]) => /^S\|.*\|(none|timeout)$|^[CP]\|.*timeout/.test(l));
     if (again.length) {

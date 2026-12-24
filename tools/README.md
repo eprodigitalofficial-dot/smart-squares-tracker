@@ -13,3 +13,7 @@
 
 Rules live in tools/build.py. Never change anything in Seller Central except the marketplace switcher.
 The page template is tools/index.src.html (index.html = template + data baked in as a fallback).
+
+Note: the collector saves each finished step in the page's localStorage (key SSjob_<mk>_<date>).
+If Chrome puts the tab to sleep mid-run, open a new tab on the same page, paste collect.js again and call SS.run again: it skips what is already done.
+Keep the Seller Central tab in front while it runs; background tabs run several times slower.
