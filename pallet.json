@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T19:16:03Z",
+ "checkedAt": "2026-12-24T12:07:47Z",
  "items": [
   {
    "id": "b087bk6634",
@@ -112,12 +112,12 @@
    "usNew": 0,
    "usUsed": 1,
    "usTotal": 1,
-   "caNew": 4,
+   "caNew": 1,
    "caUsed": 0,
-   "caTotal": 4,
+   "caTotal": 1,
    "status": "Waiting on both",
    "priority": 4,
-   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 4 units of its own. Keep it as a 10-tile box until both are at 0.",
+   "note": "US has 1 unit left (1 used / Amazon Warehouse); Canada has 1 unit of its own. Keep it as a 10-tile box until both are at 0.",
    "caShared": 0
   },
   {
@@ -126,16 +126,16 @@
    "family": "Easy Street",
    "color": "720 Oxford",
    "asin": "B086JG9M44",
-   "usNew": 1,
+   "usNew": 0,
    "usUsed": 1,
-   "usTotal": 2,
+   "usTotal": 1,
    "caNew": 0,
    "caUsed": 0,
    "caTotal": 0,
    "status": "Waiting on US",
    "priority": 3,
-   "note": "US has 2 units left (1 used / Amazon Warehouse). 1 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
-   "caShared": 1
+   "note": "US has 1 unit left (1 used / Amazon Warehouse). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 0
   },
   {
    "id": "b085hzf5km",
@@ -143,16 +143,16 @@
    "family": "In A Snap",
    "color": "388 Stonehenge",
    "asin": "B085HZF5KM",
-   "usNew": 3,
+   "usNew": 0,
    "usUsed": 0,
-   "usTotal": 3,
-   "caNew": 2,
+   "usTotal": 0,
+   "caNew": 5,
    "caUsed": 1,
-   "caTotal": 3,
-   "status": "Waiting on both",
-   "priority": 4,
-   "note": "US has 3 units left; Canada has 3 units of its own (1 used). 3 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
-   "caShared": 3
+   "caTotal": 6,
+   "status": "Waiting on Canada",
+   "priority": 2,
+   "note": "Canada has 6 units of its own (1 used). Keep it as a 10-tile box until both are at 0.",
+   "caShared": 0
   },
   {
    "id": "b086ym482n",
