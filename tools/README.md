@@ -11,7 +11,7 @@
 4. `python3 tools/build.py update us.code ca.code` -> rewrites data.json and pallet.json and prints the report.
 5. Commit only data.json and pallet.json to main ("Update inventory check <date>") and push.
 
-Rules live in tools/build.py. Never change anything in Seller Central except the marketplace switcher.
+Rules live in tools/build.py (Dec 25 rules: old ASINs always stay in the parent through the FBM SKU; closed once the GS1 ASIN is live). Never change anything in Seller Central except the marketplace switcher.
 The page template is tools/index.src.html (index.html = template + data baked in as a fallback).
 
 Note: the collector saves each finished step in the page's localStorage (key SSjob_<mk>_<date>).

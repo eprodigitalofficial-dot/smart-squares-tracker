@@ -273,10 +273,10 @@ td .fbmq{font-weight:600;font-variant-numeric:tabular-nums}
       <h3>How the switch works</h3>
       <ol class="steps">
         <li><span>Each sample and 10-tile box has an old ASIN (no GS1 barcode) and a new GS1 ASIN.</span></li>
-        <li><span>While the old ASIN still has stock at Amazon, it stays in the parent listing and the GS1 ASIN stays closed.</span></li>
-        <li><span>When the old ASIN sells out, it's taken out of the parent and closed, and the GS1 ASIN goes live in its place.</span></li>
-        <li><span>Only one ASIN per color and size is live at a time, so the account never has duplicates.</span></li>
-        <li><span>The ASIN that's live in the parent must have both its FBA and its FBM listing active and in stock.</span></li>
+        <li><span>While the old ASIN still has stock at Amazon, it's the live one in the parent and the GS1 ASIN stays closed and out of the parent.</span></li>
+        <li><span>When the old ASIN sells out, the GS1 ASIN goes live in the parent. The old ASIN stays in the parent too, but closed, so its reviews, ratings and rank still count.</span></li>
+        <li><span>Only one ASIN per color and size is open at a time, so the account never has duplicate live listings.</span></li>
+        <li><span>The live ASIN must have both its FBA and its FBM listing active and in stock.</span></li>
       </ol>
     </div>
     <div class="fc">
@@ -286,7 +286,7 @@ td .fbmq{font-weight:600;font-variant-numeric:tabular-nums}
         <div><span class="pill c-soon"><i></i>Swap soon</span><span>1 to 5 old units left.</span></div>
         <div><span class="pill c-old"><i></i>Selling old stock</span><span>Old ASIN still selling.</span></div>
         <div><span class="pill c-gs1"><i></i>On GS1</span><span>Switch done.</span></div>
-        <div><span class="pill c-issue"><i></i>Listing issue</span><span>Live FBA or FBM listing is closed or has no stock.</span></div>
+        <div><span class="pill c-issue"><i></i>Listing issue</span><span>Live listing closed or empty, a closed ASIN still open, or an ASIN missing from the parent.</span></div>
       </div>
     </div>
   </section>

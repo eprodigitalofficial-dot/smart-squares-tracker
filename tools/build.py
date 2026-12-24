@@ -15,7 +15,7 @@ PARENTS = {
     "Easy Street": "/myinventory/inventory/variations/RWFzeVN0cmVldF9QYXJlbnQ%253D?ngs_redirect=false",
     "In A Snap": "/myinventory/inventory/variations/U1AtSjE3R004UlBUR0ZYWEZORQ%253D%253D?ngs_redirect=false",
 }
-CHILDREN = {"Walk in the Park": 12, "Easy Street": 21, "In A Snap": 18}
+CHILDREN = {"Walk in the Park": 20, "Easy Street": 28, "In A Snap": 25}  # live children + every old duplicate ASIN (closed once switched)
 RANK = {"Swap now": 1, "Swap soon": 2, "Selling old stock": 3, "On GS1": 4}
 
 
@@ -140,9 +140,10 @@ def update(us_path, ca_path):
             warn.append(f"could not read the {fam} parent")
             fams_ok[fam] = None
             continue
-        bad = [k for k in kids if k["st"] != "Active"]
+        known_old = {i["oldAsin"] for i in d["items"] if i["family"] == fam and i.get("oldAsin")}
+        bad = [k for k in kids if k["st"] != "Active" and k["asin"] not in known_old]
         if len(kids) != n:
-            warn.append(f"{fam} parent has {len(kids)} children (expected {n})")
+            warn.append(f"{fam} parent has {len(kids)} children (expected {n} once every old ASIN is back in)")
         for k in bad:
             warn.append(f"{fam} child {k['asin']} ({k['sku']}) is {k['st']}")
         fams_ok[fam] = {k["asin"]: k for k in kids}
@@ -165,22 +166,34 @@ def update(us_path, ca_path):
             it["newOnHand"], it["newAvailable"], it["newInbound"], it["newListing"] = n.get("oh") or 0, n.get("av") or 0, n.get("inb") or 0, n.get("st")
         old_in = bool(it.get("oldAsin")) and it["oldAsin"] in kids
         new_in = it["newAsin"] in kids
-        it["inParent"] = "Old ASIN" if old_in and not new_in else "GS1 ASIN" if new_in and not old_in else ("Both" if old_in else "Neither")
         oa = it.get("oldAvailable") or 0
         issues = []
-        if old_in and new_in:
-            act = "Swap now"; issues.append("Both the old and the GS1 ASIN are in the parent. Only one should be.")
-        elif not old_in and not new_in:
-            act = "Swap now"; issues.append("Neither ASIN is in the parent.")
-        elif old_in:
-            act = "Swap now" if oa == 0 else "Swap soon" if oa <= 5 else "Selling old stock"
-        else:
+        dup = bool(it.get("oldAsin"))
+        # Rules (Dec 25): old ASINs always stay in the parent (via the FBM SKU) so reviews, ratings and rank count.
+        #  - old ASIN has FBA stock -> old is live (active); GS1 stays closed and out of the parent.
+        #  - old ASIN at 0 FBA     -> GS1 is live in the parent; old stays in the parent but closed (FBA + FBM).
+        if not dup:
+            live = "new"
             act = "On GS1"
-            if it.get("oldAsin") and oa > 0:
-                issues.append(f"The old ASIN still has {plural(oa, 'FBA unit')} but the GS1 ASIN is already in the parent.")
+            if not new_in:
+                act = "Swap now"; issues.append("The GS1 ASIN isn't in the parent. Add it.")
+        elif oa > 0:
+            live = "old"
+            act = "Swap soon" if oa <= 5 else "Selling old stock"
+            if not old_in:
+                issues.append(f"The old ASIN still has {plural(oa, 'FBA unit')} but isn't in the parent. Add it back so it can sell.")
+            if new_in:
+                issues.append(f"The GS1 ASIN is already in the parent while the old ASIN still has {plural(oa, 'FBA unit')}. Take the GS1 ASIN out and keep it closed until the old stock sells out.")
+        else:
+            live = "new"
+            act = "On GS1" if new_in else "Swap now"
+            if not old_in:
+                issues.append("The old ASIN isn't in the parent. Add it back" + (" (through its FBM SKU)" if it.get("oldFbmSku") else "") + " and keep it closed, so its reviews, ratings and rank count for the parent.")
+        it["inParent"] = "Old ASIN" if live == "old" else "GS1 ASIN"
+        it["oldInParent"] = old_in if dup else None
+        it["newInParent"] = new_in
         # live ASIN: FBA and FBM listings must both be active with stock
-        live = "old" if it["inParent"] == "Old ASIN" else "new" if it["inParent"] == "GS1 ASIN" else None
-        if live and not (live == "old" and act == "Swap now"):
+        if not (live == "new" and act == "Swap now"):
             fba, fbm = (o, om) if live == "old" else (n, nm)
             fba_sku, fbm_sku = (it.get("oldFbaSku"), it.get("oldFbmSku")) if live == "old" else (it.get("newFbaSku"), it.get("newFbmSku"))
             who = "old ASIN" if live == "old" else "GS1 ASIN"
@@ -198,26 +211,26 @@ def update(us_path, ca_path):
                 if not fbm.get("fbm"):
                     issues.append(f"The {who} FBM listing has 0 quantity. It should have stock.")
                 it["liveFbmQty"], it["liveFbmListing"] = fbm.get("fbm"), fbm.get("st")
-        # the ASIN that is out of the parent should be closed
-        other = [("old ASIN", o, om)] if live == "new" else [("GS1 ASIN", n, nm)] if live == "old" else []
-        for who, a, b in other:
-            if who == "old ASIN" and not it.get("oldAsin"):
-                continue
+        # the ASIN that isn't live must be closed (FBA and FBM)
+        if dup:
+            who, a, b = ("old ASIN", o, om) if live == "new" else ("GS1 ASIN", n, nm)
             for kind, x in (("FBA", a), ("FBM", b)):
                 if x and x.get("st") == "Active":
-                    issues.append(f"The {who} {kind} listing is still Active but the {who} isn't in the parent. It should be closed.")
+                    issues.append(f"The {who} {kind} listing is still Active. It should be closed so there are no duplicate live listings.")
         it["action"], it["priority"], it["issues"] = act, RANK[act], issues
         # plain note
-        if act == "Swap now" and it["inParent"] == "Old ASIN":
-            note = f"Old ASIN has 0 FBA units left. Reopen GS1 ASIN {it['newAsin']} and add it to the parent, then take the old ASIN out and close it."
+        if act == "Swap now" and dup:
+            note = f"Old ASIN has 0 FBA units left. Reopen GS1 ASIN {it['newAsin']} and add it to the parent. Keep the old ASIN in the parent but close it."
+        elif act == "Swap now":
+            note = "Add the GS1 ASIN to the parent."
         elif act == "Swap soon":
             note = f"Only {plural(oa, 'unit')} left on the old ASIN. Swap to the GS1 ASIN when it hits 0."
         elif act == "Selling old stock":
-            note = "Old ASIN still has FBA stock, so it stays in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out."
-        elif act == "On GS1":
-            note = "Old ASIN is closed. GS1 ASIN is live in the parent." if it.get("oldAsin") else "No old duplicate ASIN found. GS1 ASIN is live in the parent."
+            note = "Old ASIN still has FBA stock, so it stays live in the parent. GS1 ASIN stays closed and out of the parent until the old stock sells out."
+        elif dup:
+            note = "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed."
         else:
-            note = ""
+            note = "No old duplicate ASIN. GS1 ASIN is live in the parent."
         it["note"] = " ".join([note] + issues).strip()
         after = (it["action"], it["inParent"], it.get("oldAvailable"), it.get("newAvailable"), tuple(issues))
         if before != after:
