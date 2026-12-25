@@ -11,9 +11,9 @@ import json, os, re, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 PARENTS = {
-    "Walk in the Park": "/myinventory/inventory/variations/V2Fsa0luVGhlUGFya19QYXJlbnQ%253D?ngs_redirect=false",
-    "Easy Street": "/myinventory/inventory/variations/RWFzeVN0cmVldF9QYXJlbnQ%253D?ngs_redirect=false",
-    "In A Snap": "/myinventory/inventory/variations/U1AtSjE3R004UlBUR0ZYWEZORQ%253D%253D?ngs_redirect=false",
+    "Walk in the Park": "/myinventory/inventory/variations/V2Fsa0luVGhlUGFya19QYXJlbnQ%253D?fulfilledBy=all&page=1&pageSize=50&sort=date_created_desc&status=all&ngs_redirect=false",
+    "Easy Street": "/myinventory/inventory/variations/RWFzeVN0cmVldF9QYXJlbnQ%253D?fulfilledBy=all&page=1&pageSize=50&sort=date_created_desc&status=all&ngs_redirect=false",
+    "In A Snap": "/myinventory/inventory/variations/U1AtSjE3R004UlBUR0ZYWEZORQ%253D%253D?fulfilledBy=all&page=1&pageSize=50&sort=date_created_desc&status=all&ngs_redirect=false",
 }
 CHILDREN = {"Walk in the Park": 20, "Easy Street": 28, "In A Snap": 25}  # live children + every old duplicate ASIN (closed once switched)
 RANK = {"Swap now": 1, "Swap soon": 2, "Selling old stock": 3, "On GS1": 4}
