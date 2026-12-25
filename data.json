@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T21:26:55Z",
+ "checkedAt": "2026-12-25T01:14:31Z",
  "items": [
   {
    "order": 1,
@@ -163,8 +163,8 @@
    "inParent": "Old ASIN",
    "oldAsin": "B087BJFZ21",
    "oldFbaSku": "Carpet-WalkInThePark-Gemstone-Box-FBA",
-   "oldAvailable": 23,
-   "oldOnHand": 23,
+   "oldAvailable": 22,
+   "oldOnHand": 22,
    "newAsin": "B0GMM8ZSTM",
    "newFbaSku": "Carpet-WalkinthePark-Gemstone-Box-FBA-V2",
    "newAvailable": 20,
@@ -262,16 +262,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "es-iron-frost-sample",
    "oldFbmSku": "SS-Carpet-EasyStreet-IronFrost-Sample",
    "newFbmSku": "Carpet-easystre-ironfrost-8\"Sample-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -293,16 +291,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "es-iron-frost-10",
    "oldFbmSku": "Carpet-EasyStreet-IronFrost-1Box",
    "newFbmSku": "Carpet-EasyStreet-IronFrost-Box-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -319,21 +315,19 @@
    "newAsin": "B0GS3C62TY",
    "newFbaSku": "Carpet-easystreet-porcel-8\"Sample-FBA-V2",
    "newAvailable": 98,
-   "newOnHand": 108,
+   "newOnHand": 107,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "es-porcelain-sample",
    "oldFbmSku": "EasyStreet-Porcelain-Sample-FBM",
    "newFbmSku": "Carpet-easystr-porcelain-8\"Sample-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -386,16 +380,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "es-acorn-sample",
    "oldFbmSku": "Carpet-EasyStreaet-Acorn-Sample",
    "newFbmSku": "Carpet-easystreet-acorn-8\"Sample-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -475,16 +467,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "es-lava-10",
    "oldFbmSku": "Carpet-EasyStreet-Lava-1Box",
    "newFbmSku": "Carpet-EasyStreet-Lava-Box-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -590,18 +580,16 @@
    "newAvailable": 14,
    "newOnHand": 14,
    "newInbound": 18,
-   "newListing": "Closed",
+   "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The GS1 ASIN FBA listing is Closed. Reopen it so its 14 units can sell.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "es-oxford-10",
    "oldFbmSku": "Carpet-EasyStreet-Oxford-1Box",
    "newFbmSku": "Carpet-EasyStreet-Oxford-Box-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The GS1 ASIN FBA listing is Closed. Reopen it so its 14 units can sell."
-   ],
+   "issues": [],
    "oldInParent": true,
    "newInParent": true
   },
@@ -618,8 +606,8 @@
    "oldOnHand": null,
    "newAsin": "B0GS3185GX",
    "newFbaSku": "Carpet-easystreet-casama-8\"Sample-FBA-V2",
-   "newAvailable": 135,
-   "newOnHand": 163,
+   "newAvailable": 134,
+   "newOnHand": 160,
    "newInbound": 0,
    "newListing": "Active",
    "action": "On GS1",
@@ -682,16 +670,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "ias-stonehenge-sample",
    "oldFbmSku": "Carpet-InASnap-Stonehenge-Sample",
    "newFbmSku": "Carpet-inasnap-stonehenge-8\"Sample-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -707,19 +693,21 @@
    "oldOnHand": 0,
    "newAsin": "B0GMSVSWJV",
    "newFbaSku": "Carpet-InaSnap-Stonehenge-Box-FBA-V2",
-   "newAvailable": 120,
-   "newOnHand": 120,
+   "newAvailable": 112,
+   "newOnHand": 112,
    "newInbound": 48,
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN FBM listing is still Active. It should be closed so there are no duplicate live listings.",
    "id": "ias-stonehenge-10",
    "oldFbmSku": "Carpet-InASnap-Stonehenge-1Box",
    "newFbmSku": "Carpet-InaSnap-Stonehenge-Box-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [],
+   "issues": [
+    "The old ASIN FBM listing is still Active. It should be closed so there are no duplicate live listings."
+   ],
    "oldInParent": true,
    "newInParent": true
   },
@@ -742,16 +730,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "ias-ironside-sample",
    "oldFbmSku": "Carpet-InASnap-Ironside-Sample",
    "newFbmSku": "Carpet-inasnap-ironside-8\"Sample-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -773,16 +759,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "ias-ironside-10",
    "oldFbmSku": "Carpet-InASnap-Ironside-1Box",
    "newFbmSku": "Carpet-InaSnap-Ironside-Box-FBM-B",
    "liveFbmQty": 985,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -804,16 +788,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "ias-crystal-sample",
    "oldFbmSku": "Carpet-InASnap-Crystal-Sample",
    "newFbmSku": "Carpet-inasnap-crystal-8\"Sample-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -835,16 +817,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "ias-crystal-10",
    "oldFbmSku": "Carpet-InASnap-Crystal-1Box",
    "newFbmSku": "Carpet-InaSnap-Crystal-Box-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
@@ -895,16 +875,14 @@
    "newListing": "Active",
    "action": "On GS1",
    "priority": 4,
-   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed. The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent.",
+   "note": "GS1 ASIN is live in the parent. Old ASIN stays in the parent, closed.",
    "id": "ias-rustic-charm-10",
    "oldFbmSku": "Carpet-InASnap-RusticCharm-1Box",
    "newFbmSku": "Carpet-InaSnap-RusticCharm-Box-FBM-B",
    "liveFbmQty": 1000,
    "liveFbmListing": "Active",
-   "issues": [
-    "The old ASIN isn't in the parent. Add it back (through its FBM SKU) and keep it closed, so its reviews, ratings and rank count for the parent."
-   ],
-   "oldInParent": false,
+   "issues": [],
+   "oldInParent": true,
    "newInParent": true
   },
   {
