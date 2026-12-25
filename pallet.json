@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T01:14:31Z",
+ "checkedAt": "2026-12-25T21:23:54Z",
  "items": [
   {
    "id": "b087bk6634",
@@ -92,15 +92,15 @@
    "family": "Easy Street",
    "color": "858 Acorn",
    "asin": "B086JW4BLD",
-   "usNew": 9,
+   "usNew": 8,
    "usUsed": 20,
-   "usTotal": 29,
+   "usTotal": 28,
    "caNew": 0,
    "caUsed": 0,
    "caTotal": 0,
    "status": "Waiting on US",
    "priority": 3,
-   "note": "US has 29 units left (20 used / Amazon Warehouse). 7 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
+   "note": "US has 28 units left (20 used / Amazon Warehouse). 7 of the US units are also offered to Canadian buyers, so they're only counted once (in the US). Keep it as a 10-tile box until both are at 0.",
    "caShared": 7
   },
   {
