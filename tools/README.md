@@ -17,3 +17,5 @@ The page template is tools/index.src.html (index.html = template + data baked in
 Note: the collector saves each finished step in the page's localStorage (key SSjob_<mk>_<date>).
 If Chrome puts the tab to sleep mid-run, open a new tab on the same page, paste collect.js again and call SS.run again: it skips what is already done.
 Keep the Seller Central tab in front while it runs; background tabs run several times slower.
+Important: adding or removing a SKU in data.json changes the collector's SKU numbering. Only do it right after an update,
+then run make-collector and commit both together; never decode a code collected with an older collect.js after changing SKUs.
