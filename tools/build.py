@@ -148,6 +148,15 @@ def update(us_path, ca_path):
                 oa = x.get("av") if x.get("st") not in (None, "none", "timeout") else i.get("oldAvailable")
                 n += 1 + (0 if (oa or 0) > 0 else 1)
         return n
+    def gs1_optional(fam):
+        # GS1 ASINs that may be in the parent (closed) while the old one is still selling
+        c = 0
+        for i in d["items"]:
+            if i["family"] == fam and i.get("oldAsin"):
+                x = S.get(i.get("oldFbaSku") or "") or {}
+                oa = x.get("av") if x.get("st") not in (None, "none", "timeout") else i.get("oldAvailable")
+                c += 1 if (oa or 0) > 0 else 0
+        return c
     for fam in CHILDREN:
         n = expected_children(fam)
         kids = C.get(fam)
@@ -155,10 +164,11 @@ def update(us_path, ca_path):
             warn.append(f"could not read the {fam} parent")
             fams_ok[fam] = None
             continue
-        known_old = {i["oldAsin"] for i in d["items"] if i["family"] == fam and i.get("oldAsin")}
+        known_old = {a for i in d["items"] if i["family"] == fam and i.get("oldAsin") for a in (i["oldAsin"], i["newAsin"])}
         bad = [k for k in kids if k["st"] != "Active" and k["asin"] not in known_old]
-        if len(kids) != n:
-            warn.append(f"{fam} parent has {len(kids)} children (expected {n})")
+        hi = n + gs1_optional(fam)
+        if not (n <= len(kids) <= hi):
+            warn.append(f"{fam} parent has {len(kids)} children (expected {n}" + (f" to {hi}" if hi != n else "") + ")")
         for k in bad:
             warn.append(f"{fam} child {k['asin']} ({k['sku']}) is {k['st']}")
         fams_ok[fam] = {k["asin"]: k for k in kids}
@@ -197,8 +207,6 @@ def update(us_path, ca_path):
             act = "Swap soon" if oa <= 5 else "Selling old stock"
             if not old_in:
                 issues.append(f"The old ASIN still has {plural(oa, 'FBA unit')} but isn't in the parent. Add it back so it can sell.")
-            if new_in:
-                issues.append(f"The GS1 ASIN is already in the parent while the old ASIN still has {plural(oa, 'FBA unit')}. Take the GS1 ASIN out and keep it closed until the old stock sells out.")
         else:
             live = "new"
             act = "On GS1" if new_in else "Swap now"
@@ -232,6 +240,12 @@ def update(us_path, ca_path):
             for kind, x in (("FBA", a), ("FBM", b)):
                 if x and x.get("st") == "Active":
                     issues.append(f"The {who} {kind} listing is still Active. It should be closed so there are no duplicate live listings.")
+        if dup:
+            other_asin = it["oldAsin"] if live == "new" else it["newAsin"]
+            k = kids.get(other_asin)
+            if k and k.get("st") == "Active" and not any("should be closed" in x for x in issues):
+                who = "old ASIN" if live == "new" else "GS1 ASIN"
+                issues.append(f"The {who} ({other_asin}) shows as Active in the parent through SKU {k.get('sku') or 'not shown'}. It should be closed so there are no duplicate live listings.")
         it["action"], it["priority"], it["issues"] = act, RANK[act], issues
         # plain note
         if act == "Swap now" and dup:
