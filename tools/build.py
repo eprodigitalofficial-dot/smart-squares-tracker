@@ -15,7 +15,8 @@ PARENTS = {
     "Easy Street": "/myinventory/inventory/variations/RWFzeVN0cmVldF9QYXJlbnQ%253D?fulfilledBy=all&page=1&pageSize=50&sort=date_created_desc&status=all&ngs_redirect=false",
     "In A Snap": "/myinventory/inventory/variations/U1AtSjE3R004UlBUR0ZYWEZORQ%253D%253D?fulfilledBy=all&page=1&pageSize=50&sort=date_created_desc&status=all&ngs_redirect=false",
 }
-CHILDREN = {"Walk in the Park": 20, "Easy Street": 28, "In A Snap": 25}  # live children + every old duplicate ASIN (closed once switched)
+ONE_TILES = {"Walk in the Park": 4, "Easy Street": 7, "In A Snap": 6}
+CHILDREN = {"Walk in the Park": 12, "Easy Street": 21, "In A Snap": 18}  # replaced per run by expected_children()
 RANK = {"Swap now": 1, "Swap soon": 2, "Selling old stock": 3, "On GS1": 4}
 
 
@@ -134,7 +135,19 @@ def update(us_path, ca_path):
     # ---------- GS1 page ----------
     d = load("data.json")
     fams_ok = {}
-    for fam, n in CHILDREN.items():
+    def expected_children(fam):
+        # 1-tile ASINs + every GS1 ASIN that should be in + every old duplicate ASIN (always in, closed once switched)
+        n = ONE_TILES[fam]
+        for i in d["items"]:
+            if i["family"] != fam:
+                continue
+            if not i.get("oldAsin"):
+                n += 1
+            else:
+                n += 1 + (0 if (i.get("oldAvailable") or 0) > 0 else 1)
+        return n
+    for fam in CHILDREN:
+        n = expected_children(fam)
         kids = C.get(fam)
         if not kids:
             warn.append(f"could not read the {fam} parent")
@@ -143,7 +156,7 @@ def update(us_path, ca_path):
         known_old = {i["oldAsin"] for i in d["items"] if i["family"] == fam and i.get("oldAsin")}
         bad = [k for k in kids if k["st"] != "Active" and k["asin"] not in known_old]
         if len(kids) != n:
-            warn.append(f"{fam} parent has {len(kids)} children (expected {n} once every old ASIN is back in)")
+            warn.append(f"{fam} parent has {len(kids)} children (expected {n})")
         for k in bad:
             warn.append(f"{fam} child {k['asin']} ({k['sku']}) is {k['st']}")
         fams_ok[fam] = {k["asin"]: k for k in kids}

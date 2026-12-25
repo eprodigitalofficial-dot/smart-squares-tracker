@@ -5,7 +5,7 @@
   const CFG = __CONFIG__;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const SS = (window.SS = { state: 'idle', lines: [], progress: '' });
-  const mkFrame = () => { const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:-3000px;top:0;width:1500px;height:900px'; document.body.append(f); return f; };
+  const mkFrame = () => { const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:-3000px;top:0;width:1500px;height:6000px'; document.body.append(f); return f; };
   async function load(f, url, probe, tries = 44) {
     f.src = 'about:blank'; await sleep(250); f.src = url;
     for (let k = 0; k < tries; k++) { await sleep(500); try { const r = probe(f.contentDocument, k); if (r !== undefined) return r; } catch (e) {} }
