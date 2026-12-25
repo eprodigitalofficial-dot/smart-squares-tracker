@@ -144,7 +144,9 @@ def update(us_path, ca_path):
             if not i.get("oldAsin"):
                 n += 1
             else:
-                n += 1 + (0 if (i.get("oldAvailable") or 0) > 0 else 1)
+                x = S.get(i.get("oldFbaSku") or "") or {}
+                oa = x.get("av") if x.get("st") not in (None, "none", "timeout") else i.get("oldAvailable")
+                n += 1 + (0 if (oa or 0) > 0 else 1)
         return n
     for fam in CHILDREN:
         n = expected_children(fam)
