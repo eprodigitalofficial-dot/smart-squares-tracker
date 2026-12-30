@@ -19,3 +19,7 @@ If Chrome puts the tab to sleep mid-run, open a new tab on the same page, paste 
 Keep the Seller Central tab in front while it runs; background tabs run several times slower.
 Important: adding or removing a SKU in data.json changes the collector's SKU numbering. Only do it right after an update,
 then run make-collector and commit both together; never decode a code collected with an older collect.js after changing SKUs.
+
+WARNING (Dec 30): submitting the Edit Listing page for a CLOSED listing reopens it (Amazon sets it back to Active).
+On Dec 29 the size fix did this to 21 old FBM SKUs; they were closed again on Dec 30. Never submit an edit on a closed
+SKU; if an attribute must change on a closed ASIN, close the listing again right after and re-run the check.
